@@ -186,21 +186,15 @@ local FALAS = {
     },
 }
 
--- Em inglês, as mesmas listas vêm de traca_en.lua.
+-- Em outro idioma, as mesmas listas vêm de traca_<código>.lua.
 local EN = Lingua.conteudo("contexto")
 if EN then FALAS = EN end
 Lingua.anexar(FALAS, Lingua.extra("contexto"))  -- lotes novos de frases
 
---- Hora para as falas: "2h13" (pt) ou "2:13 a.m." (en).
+--- Hora para as falas: "2h13" (pt), "2:13 a.m." (en), "2:13" (es).
 function Contexto.hora(agora)
     local d = os.date("*t", agora)
-    if Lingua.ingles() then
-        local h = d.hour % 12
-        if h == 0 then h = 12 end
-        return string.format("%d:%02d %s", h, d.min, d.hour < 12 and "a.m." or "p.m.")
-    end
-    if d.min == 0 then return d.hour .. "h" end
-    return string.format("%dh%02d", d.hour, d.min)
+    return Lingua.hora(d.hour, d.min)
 end
 
 --- Gatilhos que valem agora, cada um { nome, n, forte }, os fortes primeiro.

@@ -39,9 +39,10 @@ Tracos.MARCANTE = 25        -- daqui pra cima o traço aparece nas falas e no di
 Tracos.FORTE = 60
 Tracos.FOLGA = 5            -- para descer de nível precisa cair 5 abaixo do limite (sem pisca-pisca)
 
+-- one word each, so the label fits next to the obsession tags (user, 28/11/2026: "POPULAR" read as well-liked)
 local ROTULO = {
     amarga = "AMARGA", otimista = "OTIMISTA", medrosa = "MEDROSA", corajosa = "CORAJOSA",
-    cinica = "CÍNICA", romantica = "ROMÂNTICA", popular = "POPULAR", erudita = "ERUDITA",
+    cinica = "CÍNICA", romantica = "ROMÂNTICA", popular = "POP", erudita = "ERUDITA",
     diurna = "DIURNA", noturna = "NOTURNA",
 }
 
@@ -124,7 +125,7 @@ function Tracos.empurrao(sinal, hora, bruto)
     end
     -- (o tamanho médio das palavras empurrava o gosto; saiu em 25/10/2026: decidia 70–83% do traço e
     -- chamava quase toda prosa de "popular", Henry James e Dostoiévski inclusive)
-    local base = not bruto and Tracos.BASE and Tracos.BASE[sinal.pt and "pt" or "en"]
+    local base = not bruto and Tracos.BASE and Tracos.BASE[sinal.lingua or (sinal.pt and "pt" or "en")]
     local ausente = {}
     if base then
         for _, id in ipairs(Tracos.CENTRADOS) do
@@ -143,20 +144,22 @@ end
 --- Empurrão médio de uma página, por língua, num corpus (linhas de livros30.txt; `fora`: livros a
 -- ignorar). Usado por ferramentas/validacao/calcular_base_tracos.lua e pela régua da personalidade.
 function Tracos.mediaDasPaginas(M, linhas, fora)
-    local soma, n, livro = { en = {}, pt = {} }, { en = 0, pt = 0 }, nil
+    local soma, n, livro = {}, {}, nil
+    for _, i in ipairs(Lingua.IDIOMAS) do soma[i.codigo], n[i.codigo] = {}, 0 end
     for linha in linhas do
         local t = linha:match("^#LIVRO\t(.*)")
         if t then livro = t
         elseif not linha:match("^#") and livro and not (fora and fora[livro]) then
             local sn = M.sinais(linha, livro)
-            local lg = sn.pt and "pt" or "en"
+            local lg = sn.lingua or (sn.pt and "pt" or "en")
             local e = Tracos.empurrao(sn, nil, true)
             n[lg] = n[lg] + 1
             for _, id in ipairs(Tracos.CENTRADOS) do soma[lg][id] = (soma[lg][id] or 0) + e[id] end
         end
     end
-    local base = { en = {}, pt = {} }
+    local base = {}
     for lg, sm in pairs(soma) do
+        base[lg] = {}
         for _, id in ipairs(Tracos.CENTRADOS) do base[lg][id] = (sm[id] or 0) / math.max(1, n[lg]) end
     end
     return base, n

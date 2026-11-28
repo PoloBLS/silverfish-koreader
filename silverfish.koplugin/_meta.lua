@@ -1,12 +1,17 @@
--- Nome na lista de plugins: segue o idioma escolhido para a Traça (ou o do KOReader).
+-- Nome na lista de plugins: segue o idioma escolhido para a Traça (ou o do KOReader). Mesma regra de
+-- traca_lingua.lua, repetida aqui porque este arquivo é lido antes do plugin carregar.
 local g = rawget(_G, "G_reader_settings")
 local escolha = g and g:readSetting("traca_lingua")
-local lingua = g and g:readSetting("language") or "en"
-local ingles = escolha == "en" or (escolha ~= "pt" and not tostring(lingua):match("^pt"))
+local lingua = tostring(g and g:readSetting("language") or "en")
+local NOMES = {
+    pt = { "Traça", [[Um bichinho virtual que se alimenta das letras que você lê.]] },
+    en = { "Silverfish", [[A virtual pet silverfish that eats the pages you read.]] },
+    es = { "Polilla", [[Un bichito virtual que se alimenta de las letras que lees.]] },
+}
+local c = NOMES[escolha] and escolha or lingua:match("^pt") and "pt" or lingua:match("^es") and "es" or "en"
 
 return {
-    version = "2.0.0",
-    fullname = ingles and "Silverfish" or "Traça",
-    description = ingles and [[A virtual pet silverfish that eats the pages you read.]]
-        or [[Um bichinho virtual que se alimenta das letras que você lê.]],
+    version = "2.0.1",
+    fullname = NOMES[c][1],
+    description = NOMES[c][2],
 }

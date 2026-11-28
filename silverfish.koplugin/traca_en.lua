@@ -19,7 +19,7 @@ EN.ui = {
     ["Nasci do ovo da geração %d.%s"] = "I hatched from generation %d's egg.%s",
     [" Tenho uma obsessão herdada: %s. Nunca pedi por isso."] = " I inherited an obsession: %s. Never asked for it.",
     ["A Traça da geração %d leu tudo o que podia e deixou um ovo.\n\n“%s”\n\nVeja a LINHAGEM no menu."] =
-        "The generation %d silverfish read everything she could and left an egg.\n\n“%s”\n\nSee LINEAGE in the menu.",
+        "The generation %d silverfish read everything it could and left an egg.\n\n“%s”\n\nSee LINEAGE in the menu.",
     ["Idioma da Traça"] = "Silverfish language",
     ["Idioma…"] = "Language…",
     ["Automático (idioma do KOReader)"] = "Automatic (KOReader language)",
@@ -55,7 +55,7 @@ EN.ui = {
     ["Árvore vazia. Ótimo. Menos nomes pra acharem."] = "An empty family tree. Good. Fewer names for them to find.",
     ["(de dentro do ovo:) Psst. Tá seguro aí fora?"] = "(from inside the egg:) Psst. Is it safe out there?",
     -- the cat's batch 3 (traca_species.lua; traca/cartoes/rascunhos/cat/choices-3.md)
-    ["NOTAS DO PORÃO"] = "CELLAR NOTES", ["OBSESSÃO %s"] = "OBSESSED WITH %s", ["PASSAR ADIANTE"] = "PASS IT ON",
+    ["NOTAS DO PORÃO"] = "CELLAR NOTES", ["OBSESSÃO %s"] = "OBSESSED WITH %s", ["O LEGADO"] = "PASS IT ON",
     ["PÁGINAS ARQUIVADAS"] = "PAGES FILED",
     ["Regra 13: ensina uma frase a um filhote. Eu ensinei."] = "Rule 13: teach a kitten one sentence. I did.",
     ["Fecha a porta devagar. Eles ainda escutam."] = "Close the door gently. They're still listening.",
@@ -77,6 +77,7 @@ EN.ui = {
     ["(de dentro do ovo:) E eu vou me chamar como? Capricha."] = "(from inside the egg:) So what's my name? Make it a good one.",
     ["DIGITE UM NOME"] = "TYPE A NAME",
     ["GATO-DAS-CINZAS"] = "ASH CAT", ["ESTOQUE"] = "STASH", ["%s PÁG. ARQUIVADAS"] = "%s PAGES FILED",
+    ["%s PÁG. ARQUIVADA"] = "%s PAGE FILED",
     ["OS GATOS QUE VIERAM ANTES"] = "THE CATS WHO CAME BEFORE",
     ["TUDO A SALVO"] = "ALL KEPT", ["O SUFICIENTE"] = "ENOUGH", ["RESTAM POUCAS"] = "A FEW LEFT",
     ["NADA DE NOVO"] = "NOTHING NEW", ["NADA A GUARDAR"] = "NOTHING TO GUARD",
@@ -94,12 +95,12 @@ EN.ui = {
         "Out of the hiding place. It checked the exits twice before saying hello.",
     ["O gato da geração %d desceu ao porão uma última vez, para deixar as páginas onde as próximas gerações vão procurar.\n\n“%s”\n\nVeja a LINHAGEM no menu."] =
         "The cat of generation %d went down to the cellar one last time, to leave its pages where the next generations will look.\n\n“%s”\n\nSee LINEAGE in the menu.",
-    ["O ovo rachou! Nasceu uma ninfa. Ela já parece preocupada."] = "The egg cracked! A nymph hatched. She already looks worried.",
+    ["O ovo rachou! Nasceu uma ninfa. Ela já parece preocupada."] = "The egg cracked! A nymph hatched. It already looks worried.",
     ["A Traça trocou de pele e cresceu. Continua nervosa."] = "The silverfish molted and grew. Still nervous.",
     ["A Traça virou adulta. Leu o suficiente para ficar desconfiada do mundo."] =
-        "The silverfish is an adult now. She has read enough to distrust the world.",
+        "The silverfish is an adult now. It has read enough to distrust the world.",
     ["A Traça virou anciã. Sabe demais. Carrega o peso de todos os livros."] =
-        "The silverfish is an elder now. She knows too much. She carries the weight of every book.",
+        "The silverfish is an elder now. It knows too much. It carries the weight of every book.",
 
     -- barriga e humor
     ["CHEIA"] = "FULL", ["SATISFEITA"] = "SATED", ["BELISCANDO"] = "PECKISH", ["COM FOME"] = "HUNGRY", ["FAMINTA"] = "STARVING",
@@ -127,13 +128,17 @@ EN.ui = {
     ["OBSESSÃO"] = "OBSESSION", ["UM TEMA TOMOU CONTA"] = "ONE THEME TOOK OVER",
     ["DIVIDIDA"] = "TORN", ["DOIS TEMAS OPOSTOS"] = "TWO OPPOSITE THEMES",
     ["COLECIONADORA"] = "COLLECTOR", ["50 SUBLINHADOS"] = "50 HIGHLIGHTS",
+    -- BookBrood (a engrenagem → BookBrood, 2.0.1)
+    ["BookBrood: a Traça no celular"] = "BookBrood: Silverfish for your phone",
+    ["Muita gente pediu a Traça no celular, então estou trabalhando nisso: o BookBrood. Nele você vai poder registrar livros de papel, organizar sua biblioteca e muito mais, e vêm aí novas criaturas. A Traça do KOReader continua existindo e recebendo atualizações."] = "A lot of you asked for Silverfish on a phone, so I'm working on it: BookBrood. You'll be able to track paper books, organize your library and much more, and new creatures are on the way. Silverfish for KOReader isn't going anywhere: it will keep getting updates.",
+    ["Aponte a câmera do celular para o código e entre na lista de espera."] = "Point your phone's camera at the code to join the waitlist.",
     ["LINHAGEM"] = "LINEAGE", ["UMA GERAÇÃO COMPLETA"] = "ONE FULL GENERATION",
 
     -- tela principal e arquivo
     ["TRAÇA"] = "SILVERFISH", ["ARQUIVO"] = "ARCHIVE",
     ["A CRIATURA"] = "THE CREATURE",
     ["CADERNO"] = "NOTEBOOK", ["SEUS SUBLINHADOS"] = "YOUR HIGHLIGHTS",
-    ["DIÁRIO"] = "DIARY", ["MEMÓRIAS DELA"] = "HER MEMORIES",
+    ["DIÁRIO"] = "DIARY", ["MEMÓRIAS DELA"] = "ITS MEMORIES",
     ["CONQUISTAS"] = "ACHIEVEMENTS", ["MARCOS E LIVROS LIDOS"] = "MILESTONES AND BOOKS READ",
     ["AS TRAÇAS QUE VIERAM ANTES"] = "THE SILVERFISH WHO CAME BEFORE",
     ["PERCEPÇÃO"] = "PERCEPTION",
@@ -147,7 +152,8 @@ EN.ui = {
     ["AINDA SEM OPINIÕES. LEIA MAIS."] = "NO OPINIONS YET. READ MORE.",
     ["Meu diário está vazio. Como a sua estante."] = "My diary is empty. Like your bookshelf.",
     ["BARRIGA"] = "BELLY", ["%s · %d PÁG. HOJE"] = "%s · %d PG TODAY", ["HUMOR"] = "MOOD",
-    ["%s PÁG. COMIDAS"] = "%s PAGES EATEN",
+    ["%s PÁG. COMIDAS"] = "%s PAGES EATEN", ["%s PÁG. COMIDA"] = "%s PAGE EATEN",
+    ["%s · %s letras comidas"] = "%s · %s letters eaten",  -- the sleep screen's footer
     ["GER. %d"] = "GEN. %d",
     ["OVO"] = "EGG", ["NINFA"] = "NYMPH", ["JOVEM"] = "YOUNG", ["ANCIÃ"] = "ELDER",
     ["O OVO"] = "THE EGG", ["NASCER"] = "HATCH", ["PÁG. PARA"] = "PAGE TO", ["PÁGS. PARA"] = "PAGES TO",
@@ -174,7 +180,7 @@ EN.ui = {
 
     -- toques e menus
     ["Hm. Tá. Pode continuar."] = "Hm. Fine. You may continue.",
-    ["(escondida na lombada; leia uma página para ela sair)"] = "(hiding in the spine; read a page to coax her out)",
+    ["(escondida na lombada; leia uma página para ela sair)"] = "(hiding in the spine; read a page to coax it out)",
     ["Já chega de carinho por agora."] = "That's enough affection for now.",
 
     ["Tela de descanso: ligada"] = "Sleep screen: on", ["Tela de descanso: desligada"] = "Sleep screen: off",
@@ -184,7 +190,7 @@ EN.ui = {
     ["Faminta"] = "Starving", ["Ranzinza"] = "Grumpy", ["Feliz"] = "Happy",
     ["Noite: ligada"] = "Night: on", ["Noite: desligada"] = "Night: off",
     ["Sair da lombada"] = "Leave the spine", ["Esconder na lombada"] = "Hide in the spine",
-    ["O que ela percebeu"] = "What she noticed", ["Fim do ciclo (teste)"] = "End of cycle (test)",
+    ["O que ela percebeu"] = "What it noticed", ["Fim do ciclo (teste)"] = "End of cycle (test)",
     ["Ver boas-vindas"] = "Show welcome",
     ["Simulação de endgame"] = "Endgame simulation", ["Voltar ao estado real"] = "Back to the real state",
     ["Nenhuma simulação em koreader/traca/simulacao.lua."] = "No simulation at koreader/traca/simulacao.lua.",
@@ -202,7 +208,7 @@ EN.ui = {
     ["(algo tremeu dentro do ovo…)"] = "(something trembled inside the egg…)",
     ["CHOCAR"] = "HATCH", ["CONTINUAR"] = "CONTINUE", ["PRONTO"] = "DONE",
     ["(o ovo rachou… ela só sai quando você ler as primeiras páginas)"] =
-        "(the egg cracked… she'll only come out once you read the first pages)",
+        "(the egg cracked… it'll only come out once you read the first pages)",
     ["(de dentro do ovo:) Onde você vai me achar? Escolha. Eu espero. Mal."] =
         "(from inside the egg:) Where will you find me? Choose. I'll wait. Badly.",
     ["ABRIR AO INICIAR"] = "OPEN AT STARTUP", ["A TRAÇA APARECE QUANDO O KOREADER ABRE"] = "THE SILVERFISH APPEARS WHEN KOREADER OPENS",
@@ -215,8 +221,8 @@ EN.ui = {
 
     -- traços
     ["AMARGA"] = "BITTER", ["OTIMISTA"] = "HOPEFUL", ["MEDROSA"] = "JUMPY", ["CORAJOSA"] = "BOLD",
-    ["CÍNICA"] = "CYNICAL", ["ROMÂNTICA"] = "ROMANTIC", ["POPULAR"] = "LOWBROW", ["ERUDITA"] = "HIGHBROW",
-    ["DIURNA"] = "EARLY BIRD", ["NOTURNA"] = "NIGHT OWL", ["JEITO"] = "NATURE", ["esse livro"] = "this book",
+    ["CÍNICA"] = "CYNICAL", ["ROMÂNTICA"] = "ROMANTIC", ["POP"] = "POP", ["ERUDITA"] = "HIGHBROW",
+    ["DIURNA"] = "DAYTIME", ["NOTURNA"] = "NOCTURNAL", ["JEITO"] = "NATURE", ["esse livro"] = "this book",
     ["TRAÇOS: "] = "TRAITS: ", ["CITADOS: "] = "QUOTED: ", ["NARRADOR: "] = "NARRATOR: ",
     ["PRIMEIRA PESSOA"] = "FIRST PERSON", ["TERCEIRA PESSOA"] = "THIRD PERSON", ["MULHER"] = "WOMAN", ["HOMEM"] = "MAN",
 
@@ -278,7 +284,7 @@ EN.estado.FALAS = {
             "You read in such a hurry. Is someone waiting for you?",
             "Sometimes I think the characters can see me. <medrosa:That's why I hide.|romantica:And they smile.|>",
             "Why do books smell like {cheiro|old rain}?",
-            "An older silverfish said I read too fast. She reads too slow.",
+            "An older silverfish said I read too fast. It reads too slow.",
             "<corajosa:I used to fear the end of books. Now I run towards it.|amarga:I'm afraid of the end of books. With good reason.|I'm afraid of the end of books. And the beginning. And the middle.>",
             "If I bite the author's name, do they feel it?",
             "<corajosa:Today I'm brave. Tomorrow too.|Today I decided to be brave. We'll see about tomorrow.>",

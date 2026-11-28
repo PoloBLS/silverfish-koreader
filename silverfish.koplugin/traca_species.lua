@@ -32,6 +32,7 @@ local SILVERFISH = {
         titulo = "TRAÇA",                        -- the big title on its screen, and the first item of the menu (☰)
         barra = "BARRIGA",                       -- the bar under the drawing
         paginas = "%s PÁG. COMIDAS",             -- the total under the stage
+        pagina = "%s PÁG. COMIDA",               -- the same with one page
         virou = "A Traça virou %s!",             -- a new stage with no notice of its own
         saiu = "A Traça saiu da lombada. Com fome, claro.",  -- out of hiding
         fim = "A Traça da geração %d leu tudo o que podia e deixou um ovo.\n\n“%s”\n\nVeja a LINHAGEM no menu.",
@@ -77,6 +78,7 @@ local CAT = {
         titulo = "GATO-DAS-CINZAS",
         barra = "ESTOQUE",
         paginas = "%s PÁG. ARQUIVADAS",
+        pagina = "%s PÁG. ARQUIVADA",
         saiu = "Saiu do esconderijo. Conferiu as saídas duas vezes antes de dar oi.",
         fim = "O gato da geração %d desceu ao porão uma última vez, para deixar as páginas onde as próximas "
             .. "gerações vão procurar.\n\n“%s”\n\nVeja a LINHAGEM no menu.",
@@ -84,7 +86,7 @@ local CAT = {
         -- batch 3 (choices-3.md)
         diario = "NOTAS DO PORÃO",
         obsessao = "OBSESSÃO %s",
-        alvo_final = "PASSAR ADIANTE",
+        alvo_final = "O LEGADO",             -- was "PASSAR ADIANTE"; "PASAR EL RELEVO" overflowed the card (28/11/2026)
         paginas_total = "PÁGINAS ARQUIVADAS",
         agora = "GUARDANDO AGORA",
         ovo_nome = "OVO DE GATO",
@@ -173,9 +175,15 @@ function Species.despedida(sorteio)
     return T(lista[(sorteio or math.random)(#lista)])
 end
 
---- Module name of the bank `name` of the active species, in the current language (or in `language`).
+--- Module name of the bank `name` of the active species, in the current language (or in `language`). A language
+-- other than Portuguese that doesn't have this bank yet gets the English one.
 function Species.bankModule(name, language)
-    return current.banks .. "." .. name .. "_" .. (language or Lingua.codigo())
+    local lang = language or Lingua.codigo()
+    local mod = current.banks .. "." .. name .. "_" .. lang
+    if not language and lang ~= "pt" and lang ~= "en" and not Lingua.existe(mod) then
+        mod = current.banks .. "." .. name .. "_en"
+    end
+    return mod
 end
 
 local sprite_sets = {}  -- per species and mode: "<species>" and "<species>:cor"

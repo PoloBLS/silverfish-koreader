@@ -199,19 +199,11 @@ local function caixaDoDesenho(nome)
     return caixas[chave]
 end
 
--- A sombrinha embaixo do bicho são os cinzas claros nas três últimas linhas com pixels; na madeira da
--- prateleira do Bookshelf ela some, então aqui ela é pintada com o cinza escuro, também em cores. O desenho
--- fica igual em todo o resto do plugin. (Os desenhos de antes tinham, além disso, uma lista de pontinhos
--- claros dos pés a tirar; com os desenhos novos de 06/11/2026 ela saiu, porque os pixels mudaram.)
-local TOM_DA_SOMBRA = { cor = Blitbuffer.Color8(0x55), rgb = false, cinza = true, lum = 0x55 }
-
+-- A sombrinha embaixo do bicho escurece o que está atrás dela (traca_desenho.lua): na madeira da prateleira ela
+-- vira madeira mais escura, num fundo bem escuro fica mais escura ainda, e não uma mancha cinza. Antes ela era
+-- pintada aqui com um cinza escuro fixo, que num fundo mais escuro que ele virava uma mancha clara.
 local function pintarDesenho(bb, nome, x, y, escala)
-    local c = caixaDoDesenho(nome)
-    local sombra_desde = c.y + c.h - 2  -- as três últimas linhas com pixels (j conta de 1)
-    Desenho.pintarSprite(bb, nome, x, y, escala, function(j, tinta)
-        if j >= sombra_desde and tinta.cinza and tinta.lum >= 0x99 then return TOM_DA_SOMBRA end
-        return tinta
-    end)
+    Desenho.pintarSprite(bb, nome, x, y, escala)
 end
 
 -- A caixa do desenho de agora junto com a do desenho da fase: o tamanho dela não muda a cada expressão.

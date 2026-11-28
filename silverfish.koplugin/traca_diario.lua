@@ -88,6 +88,8 @@ local function preencher(modelo, v)
     local texto = modelo:gsub("{([%w_]+)}", function(k) return v[k] or ("{" .. k .. "}") end)
     -- pontuação de citação: “Quem?”, disse → “Quem?” disse ; “Fim.”, disse → “Fim,” disse
     texto = texto:gsub("([%?!])\226\128\157,", "%1\226\128\157"):gsub("%.\226\128\157,", ",\226\128\157")
+    -- a quote that already ends its sentence takes no second full stop: “Vem.”. → “Vem.” (28/11/2026)
+    texto = texto:gsub("([%.%?!])\226\128\157%.", "%1\226\128\157"):gsub("\226\128\166\226\128\157%.", "\226\128\166\226\128\157")
     return texto
 end
 
@@ -287,7 +289,6 @@ local function tracoDoLivro(s, L)
     return melhor
 end
 
-local ORDINAIS_PT = { "Segundo", "Terceiro", "Quarto", "Quinto", "Sexto" }
 
 --- Fecha um livro terminado: escreve a resenha curta no diário e guarda a completa em s.resenhas.
 function Diario.fimLivro(s, M, livro, agora)
@@ -340,8 +341,7 @@ function Diario.fimLivro(s, M, livro, agora)
                 { outro = anterior.livro })
         end
         if tema and serie == 1 then  -- 3º seguido em diante vira lembrança garantida (traca_lembrancas)
-            local ordinal = Lingua.ingles() and ({ "Second", "Third", "Fourth", "Fifth", "Sixth" })[math.min(serie, 5)]
-                or ORDINAIS_PT[math.min(serie, 5)]
+            local ordinal = Lingua.ordinal(math.min(serie, 5) + 1)
             opcionais[#opcionais + 1] = preencher(sorteia(B.serie), { ordinal = ordinal, tema = M.tema(tema), de_tema = M.tema(tema, "de") })
         end
         if traco and B.traco[traco] then opcionais[#opcionais + 1] = sorteia(B.traco[traco]) end
@@ -428,6 +428,19 @@ function Diario.obsessao(M, antigo, novo)
         texto = preencher(sorteia(B.nova), { tema = M.tema(novo, "em"), tema_s = M.tema(novo) })
     end
     return (texto:gsub("^%l", string.upper))
+end
+
+--- The blend's note (BRAIN-EXPANSION §44): situacao is "chega" (a company arrives), "fica" (the old obsession stays
+-- as company), "troca" (another company) or "sai" (the company leaves). nil when the species has no lines for it.
+function Diario.mistura(M, situacao, tema, comp, antes)
+    local banco = Diario.banco()
+    local B = banco and banco.mistura
+    if not (B and B[situacao]) then return nil end
+    local v = { tema = M.tema(tema, "em"), tema_s = M.tema(tema), de_tema = M.tema(tema, "de") }
+    if comp then v.comp, v.comp_s, v.de_comp = M.tema(comp, "em"), M.tema(comp), M.tema(comp, "de") end
+    if antes then v.antes, v.antes_s, v.de_antes = M.tema(antes, "em"), M.tema(antes), M.tema(antes, "de") end
+    local texto = preencher(sorteia(B[situacao]), v)
+    return texto and (texto:gsub("^%l", string.upper))
 end
 
 return Diario

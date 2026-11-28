@@ -2,6 +2,10 @@
 
 Silverfish includes work by other people, each under its own license.
 
+## Contributors
+
+- **titandrive**: the creature's real colours in night mode (2.0.1, #5).
+
 ## Font
 
 - **Silkscreen** by Jason Kottke, Copyright 2001 The Silkscreen Project Authors
@@ -11,8 +15,8 @@ Silverfish includes work by other people, each under its own license.
 ## Sentiment dictionaries (the mood of each page)
 
 - **VADER** (English): C.J. Hutto & E.E. Gilbert, *VADER: A Parsimonious Rule-based Model for Sentiment Analysis of
-  Social Media Text*, ICWSM-14, 2014. https://github.com/cjhutto/vaderSentiment. Used in `traca_lexico_en.lua`.
-  MIT License, full text below.
+  Social Media Text*, ICWSM-14, 2014. https://github.com/cjhutto/vaderSentiment. Used in `traca_lexico_en.lua`,
+  and adapted to Spanish words (with their inflections) in `traca_lexico_es.lua`. MIT License, full text below.
 - **SentiLex-PT 02** (Portuguese): Paula Carvalho & Mário J. Silva.
   https://doi.org/10.23728/b2share.93ab120efdaa4662baec6adee8e7585f. Creative Commons Attribution 4.0 (CC BY 4.0).
   Used in `traca_lexico_pt.lua`, adapted: word forms in modern spelling, polarity only (−1/+1).

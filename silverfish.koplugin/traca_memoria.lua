@@ -79,6 +79,42 @@ M.TEMAS = {
     medo = { "medo", "terror", "pavor", "monstro", "fantasma", "assombrado", "grito", "arrepio", "assombração",
              "fear", "terror", "monster", "ghost", "haunted", "scream", "dread",
              "scared", "dreaded" },
+    -- niche obsessions, batch 1 (BRAIN-EXPANSION.md §28; scratch copy only)
+    navios = { "mastro", "mastros", "convés", "tombadilho", "âncora", "âncoras", "velame", "cordame", "proa", "popa", "estibordo", "bombordo", "marujo", "marujos", "tripulação", "timão", "leme", "zarpar", "zarpou", "grumete", "contramaestre", "seaman", "seamen", "mast", "masts", "deck", "decks", "anchor", "anchored", "aft", "forecastle", "astern", "overboard", "starboard", "larboard", "rigging", "crew", "helm", "sails", "gale", "bosun", "boatswain" },
+    fronteira = { "rancho", "curral", "xerife", "pradaria", "caubói", "caubóis", "vaqueiro", "vaqueiros", "boiada", "boiadeiro", "laço", "carroça", "carroças", "pampa", "pampas", "gaúcho", "gaúchos", "estância", "estâncias", "peão", "peões", "potro", "trail", "wagon", "wagons", "corral", "saddle", "saddles", "ranch", "rancher", "ranchers", "sheriff", "prairie", "cowboy", "cowboys", "herd", "cattle", "lasso", "steers", "bunkhouse", "stampede" },
+    trens = { "ferrovia", "ferrovias", "ferroviário", "locomotiva", "locomotivas", "trilhos", "vagão", "vagões", "maquinista", "comboio", "comboios", "apeadeiro", "railroad", "railroads", "railway", "railways", "locomotive", "locomotives", "freight", "rails", "conductor", "depot", "caboose" },
+    detetives = { "detetive", "detetives", "detective", "detectives", "inspetor", "inspector", "delegado", "investigação", "suspeito", "suspeitos", "álibi", "interrogatório", "policeman", "policemen", "constable", "arrest", "arrested", "clue", "clues", "suspect", "suspects", "alibi" },
+    coroas = { "castelo", "castelos", "armadura", "trombetas", "cortesãos", "torneio", "estandarte", "arauto", "ducado", "castle", "castles", "armour", "armor", "trumpets", "courtiers", "tournament", "banner", "herald" },
+    caes = { "cachorrinho", "latido", "latidos", "latiu", "latindo", "latir", "canil", "coleira", "focinho", "rosnou", "rosnava", "rosnar", "perdigueiro", "puppy", "pup", "paws", "bark", "barked", "barking", "wagged", "kennel", "hound", "hounds", "collie", "terrier", "spaniel", "growl", "growled", "leash" },
+    piratas = { "pirata", "piratas", "bucaneiro", "bucaneiros", "corsário", "corsários", "tesouro", "tesouros", "saque", "pilhagem", "alfanje", "dobrões", "galeão", "botim", "pirate", "pirates", "buccaneer", "buccaneers", "treasure", "plunder", "cutlass", "doubloons", "galleon", "booty", "corsair", "privateer" },
+    medicos = { "médico", "médicos", "cirurgião", "cirurgia", "pacientes", "hospital", "hospitais", "enfermeira", "enfermeiras", "clínica", "diagnóstico", "consultório", "physician", "physicians", "surgeon", "surgeons", "surgery", "patients", "hospitals", "nurses", "medical", "clinic", "diagnosis", "stethoscope" },
+    fantasmas = { "fantasmas", "aparição", "aparições", "espectro", "espectros", "assombrar", "assombra", "assombrou", "espectral", "ghosts", "apparition", "apparitions", "phantom", "phantoms", "spectre", "specter", "spectral", "haunting", "haunt", "ghostly", "wraith", "seance" },
+    espaco = { "planeta", "planetas", "interestelar", "galáxia", "galáxias", "órbita", "astronave", "espaçonave", "alienígena", "alienígenas", "astronauta", "asteroide", "meteoro", "foguete", "marciano", "marcianos", "planet", "planets", "interstellar", "galaxy", "galaxies", "orbit", "spaceship", "spacecraft", "alien", "aliens", "astronaut", "asteroid", "meteor", "rocket", "martian", "martians", "earthmen" },
+    -- niche obsessions, temas_lote2
+    clero = { "sermão", "sermões", "púlpito", "pregador", "pregação", "vigário", "pároco", "paróquia", "congregação", "bispo", "freira", "freiras", "convento", "conventos", "mosteiro", "monge", "monges", "missa", "batina", "sacristia", "capelão", "sermon", "sermons", "pulpit", "preacher", "preaching", "preach", "parson", "vicar", "rector", "curate", "congregation", "bishop", "nun", "nuns", "convent", "monastery", "monk", "monks", "cassock", "sacristy", "chaplain", "clergyman" },
+    revolucoes = { "revoluções", "revolucionário", "revolucionários", "rebelde", "rebeldes", "rebelião", "barricada", "barricadas", "insurreição", "motim", "levante", "conspiradores", "patriotas", "guilhotina", "revolutionary", "revolutionaries", "rebel", "rebels", "rebellion", "barricade", "barricades", "insurrection", "mutiny", "uprising", "conspirators", "patriots", "guillotine" },
+    escolas = { "colégio", "colégios", "internato", "aluno", "alunos", "aluna", "alunas", "lição", "lições", "recreio", "lousa", "caderno", "cadernos", "exame", "exames", "latim", "gramática", "schoolmaster", "schoolmistress", "teacher", "teachers", "lesson", "lessons", "classroom", "headmaster", "exam", "exams", "grammar", "homework", "dormitory", "blackboard" },
+    jardins = { "jardim", "jardins", "jardineiro", "canteiro", "canteiros", "roseira", "roseiras", "rosas", "lírios", "tulipas", "sebe", "estufa", "podar", "regador", "horta", "pomar", "garden", "gardens", "gardener", "flowerbed", "flowerbeds", "roses", "rosebush", "lilies", "tulips", "hedge", "hedges", "greenhouse", "pruning", "orchard", "lawn" },
+    cavalos = { "rédeas", "rédea", "égua", "cavalgar", "cavalgou", "galope", "galopar", "galopou", "estribo", "estribos", "crina", "cascos", "estrebaria", "baia", "ferradura", "trotar", "trote", "reins", "rein", "mare", "rider", "riders", "galloped", "gallop", "galloping", "stirrup", "stirrups", "mane", "hoofs", "hooves", "stable", "stables", "horseshoe", "trotted", "bridle", "foal" },
+    gatos = { "gatinho", "gatinhos", "ronronar", "ronronava", "ronronou", "miado", "miou", "miar", "bigodes", "garras", "novelo", "felino", "kitten", "kittens", "kitty", "purr", "purred", "purring", "mew", "mewed", "meow", "miaow", "whiskers", "claws", "feline", "felines", "tomcat" },
+    ilhas = { "ilha", "ilhas", "ilhéu", "ilhota", "náufrago", "náufragos", "recife", "recifes", "jangada", "remos", "canoa", "furacão", "island", "islands", "isle", "islet", "castaway", "castaways", "reef", "reefs", "lagoon", "raft", "oars", "canoe", "hurricane", "shipwrecked", "marooned" },
+    expedicoes = { "expedição", "expedições", "explorador", "exploradores", "geleira", "geleiras", "iceberg", "trenó", "trenós", "iglu", "cume", "desertos", "caravana", "oásis", "dunas", "camelo", "camelos", "expedition", "expeditions", "explorer", "explorers", "glacier", "glaciers", "icebergs", "sledge", "sledges", "sled", "igloo", "summit", "deserts", "caravan", "oasis", "dunes", "camel", "camels" },
+    robos = { "robô", "robôs", "autômato", "autômatos", "androide", "androides", "engrenagens", "circuito", "circuitos", "ciborgue", "robot", "robots", "automaton", "automata", "android", "androids", "circuit", "circuits", "cyborg", "gears" },
+    prisoes = { "cela", "celas", "carcereiro", "carcereiros", "presidiário", "presidiários", "condenado", "condenados", "grades", "masmorra", "penitenciária", "detento", "detentos", "sentinela", "cárcere", "cell", "cells", "jailer", "gaoler", "warden", "convict", "convicts", "inmate", "inmates", "dungeon", "penitentiary", "jail", "gaol", "sentry", "handcuffs" },
+    monstros = { "monstros", "monstruoso", "monstruosa", "dragão", "dragões", "fera", "feras", "ogro", "ogros", "abominação", "lobisomem", "monsters", "monstrous", "dragon", "dragons", "fiend", "fiends", "ogre", "ogres", "abomination", "werewolf", "behemoth", "leviathan", "kraken" },
+    -- niche obsessions, temas_lote3
+    livros = { "manuscrito", "manuscritos", "editor", "editora", "editores", "tipografia", "romancista", "romancistas", "poeta", "poetas", "escritor", "escritores", "tinteiro", "folhetim", "folhetins", "revisor", "prefácio", "livraria", "livreiro", "livreiros", "rascunho", "rascunhos", "manuscript", "manuscripts", "publisher", "publishers", "printer", "printers", "novelist", "novelists", "poet", "poets", "writer", "writers", "inkstand", "proofs", "bookseller", "booksellers", "bookshop", "literary" },
+    musica = { "orquestra", "melodia", "músico", "músicos", "ópera", "cantor", "cantora", "piano", "violino", "violoncelo", "flauta", "sinfonia", "concerto", "partitura", "maestro", "orchestra", "melody", "musician", "musicians", "opera", "singer", "singers", "violin", "cello", "flute", "symphony", "concert", "accompaniment" },
+    sonhos = { "sonhar", "sonhava", "sonhou", "sonhei", "devaneio", "devaneios", "sonâmbulo", "pesadelos", "dreaming", "dreamed", "dreamt", "dreamer", "reverie", "daydream", "sleepwalker", "nightmares", "visions", "slumber" },
+    velhice = { "velhice", "velhinho", "velhinha", "velhinhos", "ancião", "anciã", "anciãos", "vovó", "vovô", "netos", "netas", "bisavó", "bisavô", "reumatismo", "bengala", "dentadura", "aposentado", "aposentadoria", "asilo", "rugas", "xale", "cadeira-de-balanço", "elderly", "grandma", "grandpa", "granny", "grandmother", "grandfather", "grandchildren", "grandchild", "rheumatism", "spectacles", "pensioner", "retired", "dotage", "senility", "wrinkled", "wrinkles", "bonnet", "rocking" },
+    duplos = { "sósia", "sósias", "gêmeo", "gêmeos", "impostor", "impostores", "disfarce", "disfarçado", "identidade", "semelhança", "doppelganger", "twin", "twins", "impostors", "disguise", "disguised", "identity", "resemblance", "likeness" },
+    viagem_tempo = { "paradoxo", "anacronismo", "cronômetro", "futurista", "milênio", "milênios", "dimensão", "dimensões", "pré-histórico", "pré-histórica", "dinossauro", "dinossauros", "paradox", "anachronism", "chronometer", "futuristic", "millennium", "millennia", "dimension", "dimensions", "prehistoric", "dinosaur", "dinosaurs", "epoch", "aeons", "eons" },
+    sobrenatural = { "sobrenatural", "ocultismo", "espiritismo", "médium", "vidente", "clarividência", "telepatia", "premonição", "hipnose", "hipnotismo", "magnetismo", "supernatural", "occult", "occultism", "spiritualism", "clairvoyant", "clairvoyance", "telepathy", "premonition", "hypnotism", "hypnotic", "mesmerism" },
+    classes = { "miséria", "mendigo", "mendigos", "esmola", "esmolas", "cortiço", "barraco", "mordomo", "luxo", "palacete", "milionário", "aluguel", "senhoria", "pensão", "penhor", "tostão", "vintém", "criadagem", "beggar", "beggars", "alms", "slum", "slums", "poverty", "pauper", "paupers", "butler", "footman", "luxury", "mansion", "millionaire", "workhouse", "tenement", "sixpence", "shillings", "shilling", "pence", "landlady", "lodgings", "rent", "wages", "pawn", "pawnshop" },
+    heranca = { "órfão", "órfã", "órfãos", "orfanato", "testamento", "herdou", "herdar", "deserdado", "deserdada", "legado", "tabelião", "tutor", "tutora", "adotado", "adotada", "adoção", "bastardo", "enjeitado", "inventário", "espólio", "orphan", "orphans", "orphanage", "foundling", "testament", "inherit", "inherited", "inheritance", "disinherited", "legacy", "solicitor", "solicitors", "probate", "codicil", "heiress", "adopted", "adoption", "bastard", "illegitimate", "estates" },
+    matrimonio = { "adultério", "divórcio", "viúva", "viúvo", "viuvez", "sogra", "sogro", "noivado", "infidelidade", "adultery", "divorce", "widow", "widower", "widowhood", "engagement", "fiancé", "fiancée", "honeymoon", "infidelity" },
+    ruinas = { "ruínas", "ruína", "múmia", "múmias", "faraó", "faraós", "hieróglifo", "hieróglifos", "pirâmide", "pirâmides", "arqueólogo", "arqueologia", "escavação", "sarcófago", "inscrições", "ruins", "mummy", "mummies", "pharaoh", "pharaohs", "hieroglyphs", "pyramid", "pyramids", "archaeologist", "archaeology", "excavation", "sarcophagus", "inscriptions", "antiquities" },
+    exilio = { "exilado", "exilados", "exílios", "desterro", "desterrado", "degredo", "degredado", "emigrante", "emigrantes", "emigrou", "imigrante", "imigrantes", "imigração", "refugiado", "refugiados", "passaporte", "cais", "paquete", "vapores", "pátria", "apátrida", "exiled", "exiles", "emigrant", "emigrants", "emigrated", "immigrant", "immigrants", "immigration", "refugee", "refugees", "banished", "banishment", "passport", "steerage", "dock", "wharf", "steamship", "homeland", "fatherland", "homesick", "homesickness" },
 }
 
 -- Gênero de cada tema, para acertar "no mar", "pela morte", "de Deus"…
@@ -90,6 +126,9 @@ local TEMA_INFO = {
     politica = { "a", "política" }, ciencia = { "a", "ciência" }, solidao = { "a", "solidão" }, arte = { "a", "arte" },
     animais = { "os", "bichos" }, noite = { "a", "noite" }, viagem = { "a", "viagem" }, vinganca = { "a", "vingança" },
     liberdade = { "a", "liberdade" }, saber = { "o", "saber" }, medo = { "o", "medo" },
+    navios = { "os", "navios" }, fronteira = { "o", "faroeste" }, trens = { "os", "trens" }, detetives = { "os", "detetives" }, coroas = { "os", "castelos" }, caes = { "os", "cães" }, piratas = { "os", "piratas" }, medicos = { "os", "médicos" }, fantasmas = { "os", "fantasmas" }, espaco = { "o", "espaço" },
+    clero = { "os", "sermões" }, revolucoes = { "as", "revoluções" }, escolas = { "a", "escola" }, jardins = { "os", "jardins" }, cavalos = { "os", "cavalos" }, gatos = { "os", "gatos" }, ilhas = { "as", "ilhas" }, expedicoes = { "as", "expedições" }, robos = { "os", "robôs" }, prisoes = { "as", "prisões" }, monstros = { "os", "monstros" },
+    livros = { "os", "manuscritos" }, musica = { "a", "música" }, sonhos = { "os", "sonhos" }, velhice = { "a", "velhice" }, duplos = { "os", "sósias" }, viagem_tempo = { "as", "viagens no tempo" }, sobrenatural = { "o", "sobrenatural" }, classes = { "os", "ricos e pobres" }, heranca = { "os", "órfãos" }, matrimonio = { "o", "casamento" }, ruinas = { "as", "ruínas" }, exilio = { "o", "exílio" },
 }
 local CONTRACAO = {
     em = { o = "no", a = "na", os = "nos", as = "nas" }, de = { o = "do", a = "da", os = "dos", as = "das" },
@@ -105,6 +144,16 @@ function M.tema(t, prep)
     if art then return CONTRACAO[prep][art] .. " " .. nome end
     return prep .. " " .. nome
 end
+
+-- niche obsessions refine a broad one (BRAIN-EXPANSION.md §27-§29): the rulers count a niche as its parent
+M.PAI_TEMA = { navios = "mar", piratas = "mar", fronteira = "viagem", trens = "viagem", coroas = "politica",
+               caes = "animais", fantasmas = "medo", espaco = "ciencia",
+               clero = "fe", revolucoes = "politica", escolas = "infancia", jardins = "natureza", cavalos = "animais", gatos = "animais", ilhas = "mar", expedicoes = "viagem", robos = "ciencia", prisoes = "liberdade", monstros = "medo",
+               livros = "saber", musica = "arte", sonhos = "loucura", velhice = "tempo", duplos = "loucura", viagem_tempo = "tempo", sobrenatural = "medo", classes = "dinheiro", heranca = "familia", matrimonio = "amor", ruinas = "tempo", exilio = "solidao" }
+
+-- the 24 broad themes; every other theme is a niche obsession (§27-§41)
+local TEMA_LARGO = {}
+for t in ("morte amor guerra mar fe dinheiro loucura tempo cidade natureza comida familia infancia politica ciencia solidao arte animais noite viagem vinganca liberdade saber medo"):gmatch("%S+") do TEMA_LARGO[t] = true end
 
 M.NOMES_TEMA = {}
 for t in pairs(TEMA_INFO) do M.NOMES_TEMA[t] = M.tema(t) end
@@ -155,6 +204,15 @@ M.EVENTOS = {
              "fugir", "fugiram" },
     crime = { "crime", "assassinato", "matou", "assassino", "roubo", "polícia", "murder", "killed", "murderer", "theft", "police" },
 }
+-- marks (traca_banco/marcas.lua): word families that are not themes, counted per page, by the page's language
+local okMc, MARCAS = pcall(require, "traca_banco.marcas")
+M.MARCAS_INDICE = {}
+for marca, por_lingua in pairs(okMc and type(MARCAS) == "table" and MARCAS or {}) do
+    for lg, txt in pairs(por_lingua) do
+        M.MARCAS_INDICE[lg] = M.MARCAS_INDICE[lg] or {}
+        for w in txt:gmatch("%S+") do M.MARCAS_INDICE[lg][w] = marca end
+    end
+end
 local indice_evento = {}
 for ev, palavras in pairs(M.EVENTOS) do
     for _, p in ipairs(palavras) do indice_evento[p] = ev end
@@ -165,8 +223,9 @@ end
 -- uma palavra da própria lista ("great-grandfather" já conta como "grandfather").
 local okAs, ASSUNTOS = pcall(require, "traca_banco.assuntos")
 M.ASSUNTOS = okAs and type(ASSUNTOS) == "table" and ASSUNTOS or {}
+local function indexarAssuntos(lista)
 local indice_assunto, frases_assunto = {}, {}
-for as, palavras in pairs(M.ASSUNTOS) do
+for as, palavras in pairs(lista) do
     local solta = {}
     for _, p in ipairs(palavras) do if not p:find("[^%a\128-\255]") then solta[p] = true end end
     for _, p in ipairs(palavras) do
@@ -183,9 +242,13 @@ for as, palavras in pairs(M.ASSUNTOS) do
     end
 end
 table.sort(frases_assunto, function(a, b) return a.nome < b.nome end)
+return indice_assunto, frases_assunto
+end
+local indice_assunto, frases_assunto = indexarAssuntos(M.ASSUNTOS)
 -- conta as expressões na sequência de palavras ws (1..n): chama achou(assunto, expressão) a cada uma
-local function frasesDeAssunto(ws, n, achou)
-    for _, f in ipairs(frases_assunto) do
+-- (lista: as expressões de outro idioma; sem ela, as de português e inglês)
+local function frasesDeAssunto(ws, n, achou, lista)
+    for _, f in ipairs(lista or frases_assunto) do
         local k = #f.seq
         for i = 1, n - k + 1 do
             local igual = true
@@ -232,8 +295,34 @@ local indice_mod, evento_mod, clima_mod = indiceModerno(indice), indiceModerno(i
 local assunto_mod = indiceModerno(indice_assunto)
 local GENERICAS_MOD = {}
 for p in pairs(GENERICAS) do GENERICAS_MOD[grafiaModerna(p)] = true end
-local function generica(w) return GENERICAS[w] or GENERICAS_MOD[grafiaModerna(w)] or false end
 M.grafiaModerna = grafiaModerna  -- usado pelos dicionários e pelas ferramentas
+
+-- Outros idiomas (traca_analise_<código>.lua): temas, eventos, assuntos, clima e genéricas com índice próprio,
+-- usados só em página nesse idioma. As listas de nomes, títulos e verbos completam as daqui (usarIdioma).
+local ANALISE = {}  -- código → { mod, tema, evento, assunto, frases_assunto, clima, genericas, funcional }
+local function palavras(texto, valor, dest)
+    dest = dest or {}
+    for p in (texto or ""):gmatch("[%a\128-\255]+") do dest[p] = valor == nil and true or valor end
+    return dest
+end
+for _, cod in ipairs({ "es" }) do
+    local ok, A = pcall(require, "traca_analise_" .. cod)
+    if ok and type(A) == "table" then
+        local X = { mod = A, tema = {}, evento = {}, clima = {}, genericas = palavras(A.GENERICAS),
+                    funcional = palavras(A.FUNCIONAL), compartilhadas = palavras(A.COMPARTILHADAS),
+                    expressoes = A.EXPRESSOES or {} }
+        for t, l in pairs(A.TEMAS or {}) do for _, p in ipairs(l) do X.tema[p] = t end end
+        for ev, l in pairs(A.EVENTOS or {}) do for _, p in ipairs(l) do X.evento[p] = ev end end
+        palavras(A.CLIMA_MAIS, 1, X.clima)
+        palavras(A.CLIMA_MENOS, -1, X.clima)
+        X.assunto, X.frases_assunto = indexarAssuntos(A.ASSUNTOS or {})
+        ANALISE[cod] = X
+    end
+end
+local function generica(w, X)
+    if X then return X.genericas[w] or false end
+    return GENERICAS[w] or GENERICAS_MOD[grafiaModerna(w)] or false
+end
 
 -- Palavras do próprio livro (PLANO-VOZ.md, Etapa 5) --------------------------------------------------
 -- Candidatas: em minúscula (nome próprio nunca entra), 5 letras ou mais, só letras, fora das palavras
@@ -241,6 +330,15 @@ M.grafiaModerna = grafiaModerna  -- usado pelos dicionários e pelas ferramentas
 -- ofensivas que os clássicos usam. Em português, a comparação com as comuns é na grafia moderna.
 local okComuns, COMUNS = pcall(require, "traca_palavras_comuns")
 COMUNS = okComuns and type(COMUNS) == "table" and COMUNS or nil
+-- de outro idioma: traca_palavras_comuns_<código>.lua (gerada do corpus da língua), carregada na primeira página
+-- nesse idioma, para não pesar na memória de quem só lê em português e inglês
+local function comunsDe(lg)
+    if COMUNS[lg] == nil then
+        local ok, lista = pcall(require, "traca_palavras_comuns_" .. lg)
+        COMUNS[lg] = ok and type(lista) == "table" and lista or false
+    end
+    return COMUNS[lg] or nil
+end
 local OFENSIVAS = {}
 for p in ([[nigger niggers nigga niggas negro negroes darkie darkies coolie coolies squaw squaws savage savages
             crioulo crioula crioulos crioulas negrinho negrinha negrinhos negrinhas mulato mulata mulatos mulatas
@@ -257,12 +355,17 @@ M.VOCAB_MAX, M.VOCAB_PODA = 150, 100   -- por livro: passando de 150 palavras, f
 M.VOCAB_FIM = 20                       -- livro terminado guarda só as 20 mais contadas
 M.MARCANTE_MIN = 3                     -- vezes no livro para a palavra ser marcante
 
---- A palavra pode ser marcante? (w como está no texto; pt = página em português)
-function M.candidata(w, pt)
+--- A palavra pode ser marcante? (w como está no texto; pt = página em português; lg = a língua, se não é
+-- português nem inglês)
+function M.candidata(w, pt, lg)
     if not COMUNS or not (w:find("^%l") or w:find("^\195[\160-\191]")) then return false end
     if not w:find("^[%a\128-\255]+$") or #w - select(2, w:gsub("[\128-\191]", "")) < 5 then return false end
     if OFENSIVAS[w] then return false end
-    if pt then
+    if lg and lg ~= "pt" and lg ~= "en" then
+        -- sem a lista de palavras comuns da língua, nada é marcante (seria "entonces", "porque"…)
+        local C = comunsDe(lg)
+        if not C or w:find("mente$") or C[w] then return false end
+    elseif pt then
         if w:find("mente$") or COMUNS.pt[grafiaModerna(w)] then return false end
     elseif (#w >= 7 and w:find("ly$")) or COMUNS.en[w] then
         return false
@@ -296,14 +399,22 @@ local okEn, LEX_EN = pcall(require, "traca_lexico_en")
 local okPt, LEX_PT = pcall(require, "traca_lexico_pt")
 local okC, CAL_CLIMA = pcall(require, "traca_clima_calibracao")
 local LEXICO = { en = okEn and LEX_EN or nil, pt = okPt and LEX_PT or nil }
+-- de outro idioma (traca_lexico_<código>.lua), carregado na primeira página nesse idioma
+setmetatable(LEXICO, { __index = function(t, cod)
+    if not ANALISE[cod] then return nil end
+    local ok, lex = pcall(require, "traca_lexico_" .. cod)
+    t[cod] = ok and type(lex) == "table" and lex or false
+    return t[cod] or nil
+end })
 M.CLIMA_CALIBRACAO = okC and CAL_CLIMA or nil
 local NEGACAO = {}
 for w in ("no not never none nobody nothing neither nor nowhere cannot without não nunca jamais nem nada nenhum nenhuma ninguém sem"):gmatch("%S+") do
     NEGACAO[w] = true
 end
 --- Nota de sentimento (por 100 palavras) de um texto já limpo, ou nil se não há dicionário da língua.
-function M.sentimento(limpo, pt)
-    local lex = LEXICO[pt and "pt" or "en"]
+-- (lg: a língua da página, se não é português nem inglês)
+function M.sentimento(limpo, pt, lg)
+    local lex = LEXICO[lg or (pt and "pt" or "en")]
     if not lex then return nil end
     local soma, n, neg = 0, 0, 0
     for w in limpo:gmatch("[%a\128-\255]+") do
@@ -317,31 +428,61 @@ function M.sentimento(limpo, pt)
     end
     return n > 0 and soma * 100 / n or 0
 end
-local function temaDe(w, pt) return indice[w] or (pt and indice_mod[grafiaModerna(w)]) or nil end
-local function eventoDe(w, pt) return indice_evento[w] or (pt and evento_mod[grafiaModerna(w)]) or nil end
-local function assuntoDe(w, pt) return indice_assunto[w] or (pt and assunto_mod[grafiaModerna(w)]) or nil end
-local function climaDe(w, pt) return CLIMA[w] or (pt and clima_mod[grafiaModerna(w)]) or nil end
+-- X: o índice de outro idioma (ANALISE), para página nesse idioma
+local function temaDe(w, pt, X)
+    if X then return X.tema[w] end
+    return indice[w] or (pt and indice_mod[grafiaModerna(w)]) or nil
+end
+local function eventoDe(w, pt, X)
+    if X then return X.evento[w] end
+    return indice_evento[w] or (pt and evento_mod[grafiaModerna(w)]) or nil
+end
+local function assuntoDe(w, pt, X)
+    if X then return X.assunto[w] end
+    return indice_assunto[w] or (pt and assunto_mod[grafiaModerna(w)]) or nil
+end
+local function climaDe(w, pt, X)
+    if X then return X.clima[w] end
+    return CLIMA[w] or (pt and clima_mod[grafiaModerna(w)]) or nil
+end
 -- Língua da página pelas palavras mais comuns de cada uma.
 local FUNCIONAL = {}
 for p in ("que não uma com para ele ela elle ella mas como seu sua dos das pelo pela"):gmatch("%S+") do FUNCIONAL[p] = "pt" end
 for p in ("the and was with that his her which this have from were they would"):gmatch("%S+") do FUNCIONAL[p] = "en" end
-local function emPortugues(limpo)
-    local pt, en = 0, 0
+--- Língua da página: "pt", "en" ou outra de ANALISE. Um idioma novo precisa ter mais palavras funcionais que
+-- o inglês e que o português (sem as que os dois usam, X.compartilhadas: "que", "para"); entre o português e o
+-- inglês, vale a regra de sempre (empate fica com o inglês).
+function M.linguaDe(limpo)
+    local pt, en, outras, comum = 0, 0, {}, {}
     for w in limpo:gmatch("[%a\128-\255]+") do
         local l = FUNCIONAL[w]
         if l == "pt" then pt = pt + 1 elseif l == "en" then en = en + 1 end
+        for cod, X in pairs(ANALISE) do
+            if X.funcional[w] then outras[cod] = (outras[cod] or 0) + 1 end
+            if l == "pt" and X.compartilhadas[w] then comum[cod] = (comum[cod] or 0) + 1 end
+        end
     end
-    return pt > en
+    for cod, c in pairs(outras) do
+        if c > pt - (comum[cod] or 0) and c > en then return cod end
+    end
+    return pt > en and "pt" or "en"
 end
 -- Peso de especificidade (traca_pesos_temas.lua): tema que aparece em quase todo livro ("família",
 -- "tempo") soma menos na memória do livro, do capítulo, do dia e na dela; tema raro soma mais.
 -- A detecção por página não muda.
 local okP, PESOS = pcall(require, "traca_pesos_temas")
 M.PESOS = okP and type(PESOS) == "table" and PESOS or {}
-function M.pesoTema(t, pt) return (M.PESOS[pt and "pt" or "en"] or {})[t] or 1 end
+--- (pt: true para português, ou o código da língua)
+function M.pesoTema(t, pt)
+    local lg = type(pt) == "string" and pt or (pt and "pt" or "en")
+    return (M.PESOS[lg] or {})[t] or 1
+end
 
 -- para a ferramenta de validação mostrar o que disparou cada tema
-function M.temaDaPalavra(w, texto) return temaDe(w, texto and emPortugues(M.limpar(texto))) end
+function M.temaDaPalavra(w, texto)
+    local lg = texto and M.linguaDe(M.limpar(texto))
+    return temaDe(w, lg == "pt", ANALISE[lg])
+end
 
 -- Palavras antes de um nome que indicam lugar ("em Genebra", "para Londres").
 local PREP_LUGAR = {}
@@ -353,7 +494,8 @@ for p in ([[disse dizia perguntou respondeu gritou murmurou exclamou sussurrou f
     retrucou tornou replicou said says asked replied shouted whispered cried continued added answered
     exclaimed observed remarked rejoined repeated]]):gmatch("%S+") do VERBO_FALA[p] = true end
 
--- Palavras com maiúscula que não são personagens.
+-- Palavras com maiúscula que não são personagens. A última linha (28/11/2026): "He" no começo da frase virava
+-- personagem ("Sobrevivi a He.").
 local NAO_NOMES = {}
 for p in ([[Ele Ela Eles Elas Não Sim Mas Então Quando Depois Antes Porque Como Quem Que Onde Isso Aquilo
     Este Esta Esse Essa Aquele Aquela Senhor Senhora Dona Deus Nós Você Vocês Também Ainda Agora Nunca Sempre
@@ -382,8 +524,16 @@ for p in ([[Ele Ela Eles Elas Não Sim Mas Então Quando Depois Antes Porque Com
     Vossa Vossas Senhoria Majestade Excelência Excellencia Alteza Mercê Reverendíssima Professor Professora
     Excellency Reverend Heights Grange Capitulo Valley River County Bay Creek Canyon Ranch Mountains Mountain
     Coast Island Islands Desert Forest Woods Springs Falls Harbor Harbour Peninsula Gulf Ocean Strait Channel
-    Moor Marsh Heath Downs Vale Serra Sertão Ilha Baía Vila]]):gmatch("[%a\128-\255]+") do
+    Moor Marsh Heath Downs Vale Serra Sertão Ilha Baía Vila
+    He It We Me My Us Hers Himself Herself Itself Myself Mine Is In On At If So No To Do Go As Be By Of Or Up
+    Friend Woman Man Child Youth Stranger Husband Wife Thanks Hello Goodbye Dad Mom Mama Papa]]):gmatch("[%a\128-\255]+") do
     NAO_NOMES[p] = true
+end
+-- As contrações em inglês também (28/11/2026): sem o "He", "I'd" virou personagem ("Sobrevivi a I'd.").
+for p in ("I He She It We You They That There Here What Who Where Let"):gmatch("%S+") do
+    for _, fim in ipairs{ "d", "m", "ll", "ve", "s", "re" } do
+        NAO_NOMES[p .. "'" .. fim], NAO_NOMES[p .. "\226\128\153" .. fim] = true, true
+    end
 end
 
 -- Teatro: papéis que, como rótulo de fala ("KING.", "NURSE."), são personagem mesmo sendo palavra comum.
@@ -494,9 +644,9 @@ local EXPRESSOES = {
     "thank god", "god knows", "all the time", "from time to time", "in no time", "heart of gold",
 }
 
---- Texto em minúsculas sem as expressões feitas.
+--- Texto em minúsculas sem as expressões feitas ("¿" e "¡" do espanhol viram espaço).
 function M.limpar(texto)
-    local t = texto:lower()
+    local t = texto:gsub("\194[\161\191]", " "):lower()
     for _, e in ipairs(EXPRESSOES) do t = t:gsub(e, " ") end
     return t
 end
@@ -530,6 +680,69 @@ function M.temasFortes(s)
     for tema, pts in pairs(s.temas or {}) do lista[#lista + 1] = { tema, pts } end
     table.sort(lista, function(a, b) return a[2] > b[2] end)
     return lista[1], lista[2]
+end
+
+M.ESQUECIMENTO_LENTO = 1 - 1 / 1000  -- the blend's slow memory: about a month at 30 pages a day (user, 27/11/2026)
+
+local function parentes(a, b) return a == b or M.PAI_TEMA[a] == b or M.PAI_TEMA[b] == a end
+
+--- The blend (§37, §44): the theme that keeps the obsession company, from the slow memory, or nil. It comes in
+-- when it has half the obsession's slow points (and at least 20), leaves below a third, never pairs a niche with
+-- its own parent ("spaceship + science" says nothing), and changes at most once a day, like the obsession.
+function M.atualizarMistura(s, agora)
+    local p, TL = s.tema_dominante, s.temas_lentos
+    if not (p and TL) then s.mistura = nil return end
+    local fp = TL[p] or 0
+    local seg = s.mistura
+    -- a company stays at least three days (in the first pages of a life the memory is small and it flickered)
+    local firme = s.mistura_desde and agora - s.mistura_desde < 3 * 86400
+    if seg and (parentes(seg, p) or ((TL[seg] or 0) < fp / 3 and not firme)) then seg = nil end
+    if not seg then
+        local melhor, mv
+        for t, v in pairs(TL) do
+            if not parentes(t, p) and (not mv or v > mv or (v == mv and t < melhor)) then melhor, mv = t, v end
+        end
+        if melhor and mv >= math.max(20, fp * 0.5) then seg = melhor end
+    end
+    if seg ~= s.mistura then
+        local hoje = os.date("%Y-%m-%d", agora)
+        if s.mistura_em == hoje then return end
+        local antes = s.mistura
+        s.mistura, s.mistura_em, s.mistura_desde = seg, hoje, seg and agora or nil
+        -- the diary note: silent when the old company just became the obsession, or is its kin
+        local situacao
+        if seg and seg == s.obsessao_antes then situacao = "fica"
+        elseif seg and antes then situacao = "troca"
+        elseif seg then situacao = "chega"
+        elseif antes and not parentes(antes, p) then situacao = "sai" end
+        if situacao then
+            local ok, nota = pcall(Diario.mistura, M, situacao, p, seg, antes)
+            if ok and nota then M.anotar(s, agora, nota) end
+        end
+    end
+end
+
+-- One-word tag names where the theme's own name is longer or reads badly as a tag (user, 28/11/2026); the lines
+-- keep the full names ("Ando pensando nas viagens no tempo"). Time travel is the one exception with more than one
+-- word in pt and es: no single word reads right ("cronoviagem" was rejected by the user).
+M.ETIQUETA_TEMA = {
+    pt = { natureza = "natureza", classes = "desigualdade", coroas = "realeza", viagem_tempo = "viagem no tempo" },
+    en = { espaco = "space", classes = "inequality", velhice = "aging", duplos = "lookalikes", coroas = "royalty",
+           viagem_tempo = "time-travel" },
+    es = { natureza = "naturaleza", classes = "desigualdad", duplos = "sosias", coroas = "realeza",
+           viagem_tempo = "viaje en el tiempo" },
+}
+
+--- A theme's bare name, without its article, for the obsession tags and the blend's label ("+ SERMÕES",
+-- "+ SERMONS", "+ SERMONES"); one word where M.ETIQUETA_TEMA has one.
+function M.nomeCurto(t)
+    local et = M.ETIQUETA_TEMA[Lingua.codigo()]
+    if et and et[t] then return et[t] end
+    local n = M.tema(t)
+    local art, resto = n:match("^(%S+) (.+)$")
+    local ARTIGOS = { o = 1, a = 1, os = 1, as = 1, the = 1, el = 1, la = 1, los = 1, las = 1 }
+    if art and ARTIGOS[art:lower()] then return resto end
+    return n
 end
 
 --- Ela está dividida entre dois temas opostos fortes?
@@ -675,6 +888,42 @@ local ESTADOS_COMPOSTOS = { ["Espírito Santo"] = true, ["Mato Grosso"] = true, 
     ["São Paulo"] = true, ["Distrito Federal"] = true }
 local PREPOSICAO = {}
 for p in ("de da do em para com por in at of to from with by"):gmatch("%S+") do PREPOSICAO[p] = true end
+
+-- Em página de outro idioma (ANALISE), estas listas ganham as palavras dele: cada uma consulta, quando não
+-- acha a palavra, a lista do idioma da página (metatabela trocada a cada página por usarIdioma). Em página
+-- em português ou inglês, nada muda.
+local VAZIO = {}
+local COMPLETAVEIS = {
+    NEGACAO = NEGACAO, DETERMINANTES = DETERMINANTES, EU = EU, PREP_LUGAR = PREP_LUGAR, VERBO_FALA = VERBO_FALA,
+    VERBO_PESSOA = VERBO_PESSOA, NAO_NOMES = NAO_NOMES, PAPEL_TEATRO = PAPEL_TEATRO, ABREVIACAO = ABREVIACAO,
+    ANTES_LUGAR = ANTES_LUGAR, DEPOIS_LUGAR = DEPOIS_LUGAR, TITULOS = TITULOS, TITULO_GENERO = TITULO_GENERO,
+    REFERENCIAS = REFERENCIAS, LUGARES_CONHECIDOS = LUGARES_CONHECIDOS, INTERJEICOES = INTERJEICOES,
+    LUGAR_ANTES = LUGAR_ANTES, PREPOSICAO = PREPOSICAO, PESSOA_NOME = PESSOA_NOME, FALA_EXTRA = FALA_EXTRA,
+    GENTE_EXTRA = GENTE_EXTRA,
+}
+local camadas = {}  -- nome da lista → metatabela
+for nome, lista in pairs(COMPLETAVEIS) do
+    camadas[nome] = { __index = VAZIO }
+    setmetatable(lista, camadas[nome])
+end
+for _, X in pairs(ANALISE) do
+    local A = X.mod
+    X.listas = {}
+    for nome in pairs(COMPLETAVEIS) do
+        if nome == "TITULO_GENERO" then
+            X.listas[nome] = palavras(A.TITULO_M, "m", palavras(A.TITULO_F, "f"))
+        elseif A[nome] then
+            X.listas[nome] = palavras(A[nome])
+        end
+    end
+end
+local idioma_listas  -- o idioma das listas agora (nil = português e inglês)
+local function usarIdioma(lg)
+    local X = ANALISE[lg]
+    if (X and lg) == idioma_listas then return end
+    idioma_listas = X and lg or nil
+    for nome, mt in pairs(camadas) do mt.__index = X and X.listas[nome] or VAZIO end
+end
 
 -- Peso de cada regra: a favor de ser gente, de ser lugar, e contra ser nome (palavra comum, citação)
 local PESO_GENTE = { titulo = 2, fala = 2, verbo = 1, vocativo = 1.5, aposto = 1.5 }
@@ -1045,6 +1294,16 @@ function M.congelarNomes(L, livro)
     local lista, lugares = personagensNovo(L, livro)
     L.personagens_fim, L.lugares_fim = lista, lugares
     L.nomes, L.caixa, L.juntos, L.nomes_versao, L.aura = nil, nil, nil, nil, nil
+    -- each chapter keeps only its 4 main characters (§43): enough for memories of who was where, a third the size
+    for _, C in pairs(L.caps or {}) do
+        local l = {}
+        for nome, n in pairs(C.pers or {}) do l[#l + 1] = { nome, n } end
+        if #l > 4 then
+            table.sort(l, function(a, b) return a[2] > b[2] or (a[2] == b[2] and a[1] < b[1]) end)
+            C.pers = {}
+            for i = 1, 4 do C.pers[l[i][1]] = l[i][2] end
+        end
+    end
 end
 
 --- Lê os sinais de uma página: temas, eventos, clima, personagens, lugares, citações, quem fala,
@@ -1057,8 +1316,17 @@ function M.sinais(texto, livro, capitulo)
                     pares = {}, coisa = {}, refs = {}, prova = {}, eu = 0, palavras = 0, letras = 0, genero = {}, frases = 0,
                     dialogo = 0 }
     local limpo = M.limpar(texto)
-    local pt = emPortugues(limpo)
-    sinal.pt = pt
+    local lg = M.linguaDe(limpo)
+    local pt = lg == "pt"
+    local X = ANALISE[lg]  -- outro idioma: índices e listas dele
+    usarIdioma(lg)
+    if X then
+        -- travessão, aspas e reticências colados na palavra ("—yo", "«nunca»") viram espaço; em português e
+        -- inglês ficam como sempre
+        limpo = limpo:gsub("\226\128[\147-\166]", " "):gsub("\194[\171\187]", " ")
+        for _, e in ipairs(X.expressoes) do limpo = limpo:gsub(e, " ") end
+    end
+    sinal.pt, sinal.lingua = pt, lg
     local hits_evento, hits_tema, hits_assunto = {}, {}, {}
     local function assunto(as, palavra)
         hits_assunto[as] = hits_assunto[as] or {}
@@ -1066,35 +1334,59 @@ function M.sinais(texto, livro, capitulo)
         somar(sinal.assuntos, as)
     end
     local minusculas, n = {}, 0
+    local MI = M.MARCAS_INDICE[lg] or M.MARCAS_INDICE.en or {}
+    sinal.marcas = {}
     for palavra in limpo:gmatch("[%a\128-\255]+") do
         n = n + 1
         minusculas[n] = palavra
+        local mk = MI[palavra]
+        if mk then sinal.marcas[mk] = (sinal.marcas[mk] or 0) + 1 end
         if EU[palavra] then sinal.eu = sinal.eu + 1 end
         sinal.letras = sinal.letras + #palavra - select(2, palavra:gsub("[\128-\191]", ""))
-        local t = temaDe(palavra, pt)
+        local t = temaDe(palavra, pt, X)
         if t then
             hits_tema[t] = hits_tema[t] or {}
             hits_tema[t][palavra] = true
             somar(sinal.temas, t)
         end
-        local ev = eventoDe(palavra, pt)
+        local ev = eventoDe(palavra, pt, X)
         if ev then
             hits_evento[ev] = hits_evento[ev] or {}
             hits_evento[ev][palavra] = true
             somar(sinal.eventos, ev)
         end
-        local as = assuntoDe(palavra, pt)
+        local as = assuntoDe(palavra, pt, X)
         if as then assunto(as, palavra) end
-        if not LEXICO[pt and "pt" or "en"] then
-            local cl = climaDe(palavra, pt)
+        if not LEXICO[lg] then
+            local cl = climaDe(palavra, pt, X)
             if cl then sinal.clima = sinal.clima + cl end
         end
     end
     sinal.palavras = n
-    local nota = M.sentimento(limpo, pt)
+    -- teatro (§15): o título diz que é peça? a página abre a lista de personagens?
+    if type(livro) == "string" then
+        local t = " " .. livro:lower() .. " "
+        for _, p in ipairs({ "%f[%a]play%f[%A]", "drama", "tragedy", "comedy", "comedietta", "farce", " in %a+ acts?",
+                             "tragédia", "tragedia", "comédia", "comedia", "farsa", "sainete", "entremez", "entremés",
+                             " em %a+ actos?", " en %a+ actos?", " auto ", "peça" }) do
+            if t:find(p) then sinal.titulo_peca = true break end
+        end
+    end
+    if limpo:find("dramatis person") or limpo:find("persons represented") or limpo:find("personajes") or
+       limpo:find("personagens") or limpo:find("interlocutores") or limpo:find("characters in the play") then
+        sinal.elenco = true
+    end
+    -- estilo (experimento §12): variedade de palavras na página e pontos de exclamação
+    do
+        local vistas, d = {}, 0
+        for i = 1, n do local w = minusculas[i]; if not vistas[w] then vistas[w] = true; d = d + 1 end end
+        sinal.ttr = n > 0 and d / n or nil
+        sinal.exclam = select(2, texto:gsub("!", ""))
+    end
+    local nota = M.sentimento(limpo, pt, X and lg)
     if nota then
         sinal.sentimento = nota
-        local cal = M.CLIMA_CALIBRACAO and M.CLIMA_CALIBRACAO[pt and "pt" or "en"]
+        local cal = M.CLIMA_CALIBRACAO and M.CLIMA_CALIBRACAO[lg]
         sinal.clima = cal and (nota - cal.mediana) / cal.meia_faixa or nota
     end
     -- gênero de quem diz "eu" (português)
@@ -1114,7 +1406,7 @@ function M.sinais(texto, livro, capitulo)
         for _ in pairs(hits_evento[ev]) do diferentes = diferentes + 1 end
         if diferentes < 2 and c < 3 then sinal.eventos[ev] = nil end
     end
-    frasesDeAssunto(minusculas, n, assunto)
+    frasesDeAssunto(minusculas, n, assunto, X and X.frases_assunto)
     for as, c in pairs(sinal.assuntos) do
         local diferentes = 0
         for _ in pairs(hits_assunto[as]) do diferentes = diferentes + 1 end
@@ -1125,13 +1417,24 @@ function M.sinais(texto, livro, capitulo)
         local diferentes, especifica = 0, false
         for p in pairs(hits_tema[t]) do
             diferentes = diferentes + 1
-            if not generica(p) then especifica = true end
+            if not generica(p, X) then especifica = true end
         end
         if not especifica and diferentes < 2 and c < 3 then sinal.temas[t] = nil end
     end
+    -- niche obsessions (§41): the book keeps every niche word (sinal.temas_livro, what builds an obsession over
+    -- hundreds of pages); what is said about this page or chapter (sinal.temas) needs two of its words, or one twice
+    sinal.temas_livro = {}
+    for t, c in pairs(sinal.temas) do sinal.temas_livro[t] = c end
+    for t, c in pairs(sinal.temas) do
+        if M.PAI_TEMA and not TEMA_LARGO[t] then
+            local diferentes = 0
+            for _ in pairs(hits_tema[t] or {}) do diferentes = diferentes + 1 end
+            if diferentes < 2 and c < 2 then sinal.temas[t] = nil end
+        end
+    end
     -- palavras em ordem, sabendo quais começam frase
     -- aspas curvas, travessões e « » viram espaço; reticências viram "..." (fim de frase)
-    local normal = texto:gsub("\226\128\166", "... "):gsub("\226\128[\148\156]", " . ")
+    local normal = texto:gsub("\226\128\166", "... "):gsub("\226\128[\148\156]", " . "):gsub("\194[\161\191]", " ")
         :gsub("\194\171", " . "):gsub("\226\128[\147\152\153\157]", " "):gsub("\194\187", " ")
     local toks, inicio = {}, true
     for bruto in normal:gmatch("%S+") do
@@ -1149,7 +1452,7 @@ function M.sinais(texto, livro, capitulo)
     -- palavras do próprio livro (Etapa 5): candidatas da página
     sinal.vocab, sinal.vocab_art = {}, {}
     for i, tk in ipairs(toks) do
-        if M.candidata(tk.w, pt) then
+        if M.candidata(tk.w, pt, X and lg) then
             sinal.vocab[tk.w] = (sinal.vocab[tk.w] or 0) + 1
             local ant = toks[i - 1]
             if ant and not ant.pont and DETERMINANTES[ant.w:lower()] then
@@ -1161,6 +1464,8 @@ function M.sinais(texto, livro, capitulo)
     local _, guillemets = texto:gsub("\194\171", "")       -- «
     local _, retas = texto:gsub('"', "")
     local _, travessoes = texto:gsub("\226\128\148%s*%u", "")  -- — Fala (diálogo à portuguesa)
+    local _, travessoes_es = texto:gsub("\226\128\148%s*\194[\161\191]", "")  -- —¿Quién? —¡Ven! (espanhol)
+    travessoes = travessoes + travessoes_es
     sinal.dialogo = aspas + guillemets + math.floor(retas / 2) + travessoes
     -- nomes com evidências (personagensNovo) e quantas vezes cada palavra aparece em minúscula
     local _, travessoes_curtos = texto:gsub("\226\128\147", "")  -- – (diálogo de Clarice)
@@ -1182,6 +1487,61 @@ function M.sinais(texto, livro, capitulo)
     -- palavra que também aparece em minúscula na página é palavra comum ("Let" no começo do verso, "let" no meio)
     local em_minuscula = {}
     for _, tk in ipairs(toks) do if tk.w:find("^%l") then em_minuscula[tk.w] = true end end
+    -- teatro, experimento §15 (ideia do GutenTag, reescrita): cada peça escreve quem fala de um jeito, e o livro
+    -- descobre o seu. Aqui só se anotam os candidatos da página, por forma; quem decide é o livro (traca_vetor).
+    --   caixa  "HAMLET." "FIRST SOLDIER" "NÉRO." (caixa alta, com ou sem ponto, acento vale)
+    --   ponto  "Manders." "Macb." "Matías. —" "Regina (following him in)." "D. Die."
+    --   dois   "Hamlet:"
+    --   linha  uma linha curta que é só um nome (no Kindle, que guarda as quebras de linha)
+    -- Palavra que também aparece em minúscula na página ("Yes", "Then") não é rótulo.
+    do
+        local function semMinuscula(w) return not w:find("%l") and not w:find("\195[\159-\191]") end
+        local function rotulo(w)
+            return maiusculo(w) and #w >= 2 and not NAO_NOMES[w] and not em_minuscula[w:lower()] and not w:find("%d")
+        end
+        local cand = { caixa = {}, ponto = {}, dois = {}, linha = {} }
+        local i = 1
+        while i <= #toks do
+            local tk = toks[i]
+            if tk.inicio then
+                local j = i
+                -- tratamento abreviado antes do nome ("D. Die.", "D.ª Fca.")
+                if (tk.w:find("^%u$") or tk.w:find("^%u%.") or ABREVIACAO[tk.w]) and toks[i + 1] then j = i + 1 end
+                local t = toks[j]
+                if rotulo(t.w) then
+                    local prox = toks[j + 1]
+                    if semMinuscula(t.w) and #t.w >= 3 then
+                        local k = j  -- "FIRST SOLDIER", "LADY MACBETH"
+                        while toks[k + 1] and semMinuscula(toks[k + 1].w) and maiusculo(toks[k + 1].w) and not toks[k].ponto and k < j + 3 do k = k + 1 end
+                        local fim = toks[k]
+                        local depois = toks[k + 1]
+                        if fim.ponto or (depois and maiusculo(depois.w) and not semMinuscula(depois.w)) then
+                            local nome = {} for q = j, k do nome[#nome + 1] = toks[q].w end
+                            somar(cand.caixa, table.concat(nome, " "))
+                        end
+                        i = k
+                    elseif t.bruto:find(":$") then
+                        somar(cand.dois, t.w)
+                    elseif t.ponto or (prox and prox.abre and prox.bruto:find("^%(")) then
+                        if not prox or maiusculo(prox.w) or prox.abre or prox.bruto:find("^[%p\194-\226]") then
+                            somar(cand.ponto, t.w)
+                        end
+                    end
+                end
+            end
+            i = i + 1
+        end
+        if texto:find("\n") then
+            for ln in texto:gmatch("[^\n]+") do
+                local l = ln:gsub("^%s+", ""):gsub("[%s%.:]+$", "")
+                if #l >= 2 and #l <= 28 and maiusculo(l) and not l:find("[%.!%?,;]") and select(2, l:gsub("%S+", "")) <= 3
+                    and not em_minuscula[(l:match("^%S+") or ""):lower()] and not NAO_NOMES[l:match("^%S+") or ""] then
+                    somar(cand.linha, l)
+                end
+            end
+        end
+        sinal.rotulos_teatro = cand
+    end
     -- teatro: rótulo de fala em caixa alta no começo da frase ("HAMLET.", "LADY MACBETH."); só vale com 2+ na página
     local rotulos = {}
     for i, tk in ipairs(toks) do
@@ -1262,14 +1622,22 @@ local function nomeDeGente(w)
 end
 
 -- Quem disse: verbo de fala logo depois da fala ("disse Darcy", "Darcy said") ou logo antes ("Darcy said:").
+-- travessão colado no fim da palavra ("—dijo Dorotea—."): fora, em página de outro idioma (o espanhol); em
+-- português e inglês fica como sempre
+local function semTraco(w)
+    if not w or not idioma_listas then return w end
+    return (w:gsub("\226\128[\147\148]+$", ""))
+end
 local function quemDisse(depois, antes)
     local a, b = depois:match("^[%s,%.!%?;:]*([%a\128-\255]+)%s+([%a\128-\255]+)")
+    a, b = semTraco(a), semTraco(b)
     if a and VERBO_FALA[a:lower()] and TITULOS[b] then  -- "said Mr. Bennet"
         b = depois:match("^[%s,%.!%?;:]*[%a\128-\255]+%s+[%a\128-\255]+%.?%s+([%a\128-\255]+)")
     end
     if a and VERBO_FALA[a:lower()] and nomeDeGente(b) then return b end
     if a and nomeDeGente(a) and b and VERBO_FALA[b:lower()] then return a end
     local c, d = (antes or ""):match("([%a\128-\255]+)%s+([%a\128-\255]+)[%s,:]*$")
+    c, d = semTraco(c), semTraco(d)
     if c and nomeDeGente(c) and d and VERBO_FALA[d:lower()] then return c end
 end
 
@@ -1406,13 +1774,17 @@ function M.digerir(s, texto, onde, agora, contar)
     local tem_texto = type(texto) == "string"
     local sinal = M.sinais(tem_texto and texto or "", livro, onde and onde.capitulo)
     local temas_peso = {}
-    for t, c in pairs(sinal.temas) do temas_peso[t] = c * M.pesoTema(t, sinal.pt) end
+    for t, c in pairs(sinal.temas) do temas_peso[t] = c * M.pesoTema(t, sinal.lingua or sinal.pt) end
     sinal.temas_pesados = temas_peso
     local falas = tem_texto and M.falasDaPagina(texto) or {}
     if L then
         guardarCitacoes(L, falas)
         L.clima = (L.clima or 0) + sinal.clima
         if sinal.pt then L.paginas_pt = (L.paginas_pt or 0) + 1 end
+        if ANALISE[sinal.lingua] then
+            local k = "paginas_" .. sinal.lingua
+            L[k] = (L[k] or 0) + 1
+        end
     end
     Diario.pagina(s, livro, sinal, falas, agora, contar)
     -- traços de personalidade: só o que você leu mexe neles
@@ -1427,9 +1799,18 @@ function M.digerir(s, texto, onde, agora, contar)
     if tem_texto then
         for t, v in pairs(s.temas) do s.temas[t] = v * M.ESQUECIMENTO_TEMAS end
     end
-    for t, c in pairs(temas_peso) do
-        somar(s.temas, t, c)
-        if L then somar(L.temas, t, c) end
+    for t, c in pairs(sinal.temas_livro or sinal.temas) do
+        local cp = c * M.pesoTema(t, sinal.lingua or sinal.pt)
+        somar(s.temas, t, cp)
+        if L then somar(L.temas, t, cp) end
+    end
+    -- the blend (BRAIN-EXPANSION §37, §44): beside the obsession, a slow memory of themes that keeps about a month
+    -- of reading (1,000 pages at 30 a day); its strongest theme besides the obsession is the obsession's company
+    if tem_texto then
+        s.temas_lentos = s.temas_lentos or {}
+        local TL = s.temas_lentos
+        for t, v in pairs(TL) do v = v * M.ESQUECIMENTO_LENTO; TL[t] = v >= 0.05 and v or nil end
+        for t, c in pairs(sinal.temas_livro or sinal.temas) do somar(TL, t, c * M.pesoTema(t, sinal.lingua or sinal.pt)) end
     end
 
     if L then
@@ -1451,7 +1832,36 @@ function M.digerir(s, texto, onde, agora, contar)
         for nome, c in pairs(sinal.refs) do somar(L.refs, nome, c) end
         -- vetor do livro: palavras, frases e diálogo, para estilo e ritmo (só somas)
         L.palavras = (L.palavras or 0) + (sinal.palavras or 0)
+        if next(sinal.marcas or {}) then
+            L.marcas = L.marcas or {}
+            for k, c in pairs(sinal.marcas) do L.marcas[k] = (L.marcas[k] or 0) + c end
+        end
         L.frases = (L.frases or 0) + (sinal.frases or 0)
+        if sinal.rotulos_teatro then
+            L.teatro_rot, L.teatro_pags = L.teatro_rot or {}, L.teatro_pags or {}
+            for forma, nomes in pairs(sinal.rotulos_teatro) do
+                local na_pagina = 0
+                for nome, c in pairs(nomes) do
+                    local R = L.teatro_rot[forma] or {}
+                    L.teatro_rot[forma] = R
+                    if R[nome] or c >= 2 then na_pagina = na_pagina + c end  -- nome que se repete (na página ou no livro)
+                    R[nome] = (R[nome] or 0) + c
+                end
+                if na_pagina >= 3 then L.teatro_pags[forma] = (L.teatro_pags[forma] or 0) + 1 end
+                -- poda: só os 30 nomes mais frequentes de cada forma
+                local R, lista = L.teatro_rot[forma], {}
+                for nome, c in pairs(R or {}) do lista[#lista + 1] = { nome, c } end
+                if #lista > 60 then
+                    table.sort(lista, function(a, b) return a[2] > b[2] end)
+                    local novo = {} for q = 1, 30 do novo[lista[q][1]] = lista[q][2] end
+                    L.teatro_rot[forma] = novo
+                end
+            end
+        end
+        if sinal.titulo_peca then L.titulo_peca = true end
+        if sinal.elenco then L.elenco = true end
+        if sinal.ttr then L.ttr_soma, L.ttr_pags = (L.ttr_soma or 0) + sinal.ttr, (L.ttr_pags or 0) + 1 end
+        L.exclam = (L.exclam or 0) + (sinal.exclam or 0)
         L.dialogo = (L.dialogo or 0) + (sinal.dialogo or 0)
         if tem_texto then L.paginas_texto = (L.paginas_texto or 0) + 1 end
         -- palavras do próprio livro (Etapa 5): soma e poda (o estado salvo não cresce sem fim)
@@ -1529,9 +1939,11 @@ function M.digerir(s, texto, onde, agora, contar)
             and s.obsessao_em ~= os.date("%Y-%m-%d", agora) then
         s.obsessao_em = os.date("%Y-%m-%d", agora)
         local antigo = s.tema_dominante
+        s.obsessao_antes = antigo  -- the blend's "fica": the old obsession that stays as company (§44)
         s.tema_dominante = forte[1]
         M.anotar(s, agora, Diario.obsessao(M, antigo, forte[1]))
     end
+    if tem_texto then M.atualizarMistura(s, agora) end
 end
 
 -- Comentário de fim de capítulo -------------------------------------------------------
@@ -1558,7 +1970,7 @@ local FALAS_NOVO = { "Apareceu um tal de %s. Já não gosto.", "Quem é %s? Ning
 local FALAS_SUMIU = { "Um capítulo inteiro sem %s. Suspeito.", "Cadê %s? Some assim do nada?", "Sem %s nesse capítulo. Estranho. Ou alívio." }
 local FALAS_AZEDOU = { "Esse capítulo azedou.", "Ficou tudo mais escuro de repente. Gostei. Quer dizer, que pena.", "O clima pesou. Senti na cola." }
 local FALAS_ADOCOU = { "Até que esse capítulo foi leve. Desconfio.", "Capítulo doce. Alguém vai pagar por isso depois.", "Um pouco de luz. Não se acostume." }
-local FALAS_VIROU = { "O livro era %s e esse capítulo só falou %s.", "Mudou de assunto: saiu %s e entrou %s." }
+local FALAS_VIROU = { "O livro era %s e esse capítulo só falou %s.", "Mudou de assunto: parou de falar %s e começou a falar %s." }
 
 local function maiorDe(t)
     local melhor, valor = nil, 0
@@ -1577,9 +1989,12 @@ function M.assuntosDoTitulo(titulo)
     for w in emMinusculas(titulo):gmatch("[%a\128-\255]+") do
         n = n + 1
         ws[n] = w
-        if indice_assunto[w] then acesos[indice_assunto[w]] = true end
+        local as = indice_assunto[w]
+        if not as then for _, X in pairs(ANALISE) do as = as or X.assunto[w] end end
+        if as then acesos[as] = true end
     end
     frasesDeAssunto(ws, n, function(as) acesos[as] = true end)
+    for _, X in pairs(ANALISE) do frasesDeAssunto(ws, n, function(as) acesos[as] = true end, X.frases_assunto) end
     return acesos
 end
 
@@ -1688,7 +2103,7 @@ function M.comentarioCapitulo(s, L, capnome, sorteio)
         local antes = pags > 0 and soma / pags or 0
         local agora_c = C.clima / C.paginas
         -- limites calibrados nos livros (10% dos capítulos cada); sem calibração, ±1
-        local lg = (L.paginas_pt or 0) * 2 > (L.paginas or 0) and "pt" or "en"
+        local lg = Lingua.doLivro(L)
         local cal = M.CLIMA_CALIBRACAO and M.CLIMA_CALIBRACAO[lg] or {}
         if agora_c < antes + (cal.azedou or -1) then return { texto = sorteia(B.FALAS_AZEDOU, sorteio) } end
         if agora_c > antes + (cal.adocou or 1) then return { texto = sorteia(B.FALAS_ADOCOU, sorteio) } end
@@ -1858,7 +2273,10 @@ function M.fala(s, sorteio, temperamento)
         local banco = B.FALAS_CITACAO[temperamento] or B.FALAS_CITACAO[temperamento == "jovem" and "jovem" or "velha"]
         opcoes[#opcoes + 1] = function()
             local t = sorteia(banco, sorteio):gsub("{nome}", cit.nome):gsub("{fala}", function() return cit.fala end)
-            return (t:gsub("([%?!])\226\128\157,", "%1\226\128\157"):gsub("%.\226\128\157,", ",\226\128\157"))
+            -- “Vem?”, → “Vem?” ; “Vem.”, → “Vem,” ; and a quote that already ends its sentence takes no second full
+            -- stop: “Vem.”. → “Vem.” (28/11/2026)
+            t = t:gsub("([%?!])\226\128\157,", "%1\226\128\157"):gsub("%.\226\128\157,", ",\226\128\157")
+            return (t:gsub("([%.%?!])\226\128\157%.", "%1\226\128\157"):gsub("\226\128\166\226\128\157%.", "\226\128\166\226\128\157"))
         end
     end
     local narr = M.narrador(L)
@@ -1878,9 +2296,9 @@ end
 function M.temaDoTexto(texto)
     local cont, melhor, tema = {}, 0, nil
     local limpo = M.limpar(texto or "")
-    local pt = emPortugues(limpo)
+    local lg = M.linguaDe(limpo)
     for palavra in limpo:gmatch("[%a\128-\255]+") do
-        local t = temaDe(palavra, pt)
+        local t = temaDe(palavra, lg == "pt", ANALISE[lg])
         if t then
             cont[t] = (cont[t] or 0) + 1
             if cont[t] > melhor then melhor, tema = cont[t], t end
@@ -2059,15 +2477,31 @@ function M.comentario(texto, temperamento)
     return M.comentarioContexto({ texto = texto }, { temperamento = temperamento })
 end
 
--- Em inglês: as mesmas listas vêm de traca_en_livros.lua, e o tema já vem com artigo
--- ("the sea"); as preposições ficam nas frases.
+-- Em outro idioma: as mesmas listas vêm de traca_<código>_livros.lua. Em inglês o tema já vem com artigo
+-- ("the sea") e as preposições ficam nas frases; em espanhol, artigo e preposição vêm de TEMA_INFO.
 local EN = Lingua.conteudo("memoria")
 if EN then
     FALAS_EVENTO, FALAS_NOVO, FALAS_SUMIU = EN.FALAS_EVENTO, EN.FALAS_NOVO, EN.FALAS_SUMIU
     FALAS_AZEDOU, FALAS_ADOCOU, FALAS_VIROU = EN.FALAS_AZEDOU, EN.FALAS_ADOCOU, EN.FALAS_VIROU
     FALAS_TEMA, C = EN.FALAS_TEMA, EN.C
     FALAS_REFERENCIA, FALAS_NARRADOR, FALAS_CITACAO = EN.FALAS_REFERENCIA, EN.FALAS_NARRADOR, EN.FALAS_CITACAO
-    function M.tema(t) return EN.NOMES[t] or t end
+    if EN.TEMA_INFO then
+        -- com artigo e preposição, como em português ("de la muerte", "en el mar", "por Dios"); a preposição
+        -- das frases (em, de, por, a) vira a da língua, e só as contrações dela se juntam ("del", "al")
+        local PREP, CONTR = EN.PREPOSICAO_TEMA or {}, EN.CONTRACAO_TEMA or {}
+        function M.tema(t, prep)
+            local info = EN.TEMA_INFO[t]
+            if not info then return t end
+            local art, nome = info[1], info[2]
+            local com_artigo = art and (art .. " " .. nome) or nome
+            if not prep then return com_artigo end
+            local p = PREP[prep] or prep
+            if art and CONTR[p] and CONTR[p][art] then return CONTR[p][art] .. " " .. nome end
+            return p .. " " .. com_artigo
+        end
+    else
+        function M.tema(t) return EN.NOMES[t] or t end
+    end
     for t in pairs(M.NOMES_TEMA) do M.NOMES_TEMA[t] = M.tema(t) end
 end
 

@@ -157,8 +157,8 @@ return {
         },
         troca = {
             "I used to think about {antes}. Now I think about {agora}. Change of shift.",
-            "Out went {antes_s}, in came {agora_s}. Didn't even knock.",
-            "I don't think about {antes} so much now. It's {agora_s} in every corner.",
+            "{antes_s} out, {agora_s} in. Didn't even knock.",
+            "I don't think about {antes} so much now. I think about {agora} in every corner.",
         },
     },
 
@@ -185,5 +185,12 @@ return {
             "{n} books in a row about {tema}. I see a pattern. Do you?",
             "Another book about {tema}: that's {n}. Someone chose this. Maybe you.",
         },
+    },
+    -- the blend (BRAIN-EXPANSION §44, 27/11/2026): a note when the obsession's company changes
+    mistura = {
+        chega = { "Main file: {tema_s}. Bottom drawer: {comp_s}. All in order." },
+        fica = { "Changed the subject. But I kept a folder on {comp_s} at the back, just in case." },
+        troca = { "Bottom drawer swapped: {antes_s} out, {comp_s} in." },
+        sai = { "Emptied the drawer: {antes_s} out. Only {tema_s} in the file again." },
     },
 }

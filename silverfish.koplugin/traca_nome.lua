@@ -43,7 +43,9 @@ end
 
 local listas = {}  -- per language: generic pet names, the same for every species
 local function lista()
-    local mod = "traca_banco.nomes_" .. require("traca_lingua").codigo()
+    local Lingua = require("traca_lingua")
+    local mod = "traca_banco.nomes_" .. Lingua.codigo()
+    if not Lingua.existe(mod) then mod = "traca_banco.nomes_en" end
     if listas[mod] == nil then
         local ok, b = pcall(require, mod)
         listas[mod] = ok and type(b) == "table" and #b > 0 and b or false

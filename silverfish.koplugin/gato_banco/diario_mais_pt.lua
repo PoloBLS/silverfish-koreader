@@ -158,8 +158,8 @@ return {
         },
         troca = {
             "Antes eu pensava {antes}. Agora penso {agora}. Troca de turno.",
-            "Saiu {antes_s}, entrou {agora_s}. Nem bateu na porta.",
-            "Já não penso tanto {antes}. Agora é {agora_s} em todo canto.",
+            "Fora {antes_s}, dentro {agora_s}. Nem bateu na porta.",
+            "Já não penso tanto {antes}. Agora penso {agora} em todo canto.",
         },
     },
 
@@ -186,5 +186,12 @@ return {
             "{n} livros seguidos {de_tema}. Tô vendo um padrão. Você também?",
             "Outro livro {de_tema}: já são {n}. Alguém escolheu isso. Talvez você.",
         },
+    },
+    -- the blend (BRAIN-EXPANSION §44, 27/11/2026): a note when the obsession's company changes
+    mistura = {
+        chega = { "Arquivo principal: {tema_s}. Gaveta de baixo: {comp_s}. Tudo em ordem." },
+        fica = { "Mudei de assunto. Mas guardei uma pasta sobre {comp_s} no fundo, por precaução." },
+        troca = { "Gaveta de baixo trocada: fora {antes_s}, dentro {comp_s}." },
+        sai = { "Esvaziei a gaveta: fora {antes_s}. No arquivo, só {tema_s} de novo." },
     },
 }

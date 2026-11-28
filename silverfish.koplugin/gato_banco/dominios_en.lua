@@ -227,4 +227,274 @@ D._causa = {
     },
 }
 
+-- niche obsessions, batch 1 (BRAIN-EXPANSION.md §28-§30; approved 27/11/2026)
+D.navios = {
+    gosto = { "tar", "hold biscuit", "barrel water", "salt", "old rope" },
+    cheiro = { "tar", "a ship's hold", "wet canvas", "sea air", "a cargo crate" },
+    comparacao = { "a mast creaking at night", "a ship with no lights", "a hold full of crates", "a muffled ship's bell", "an anchor in the dark" },
+    exclamacao = { "Put out the lantern!", "Everyone below!", "Wind behind us!", "Rope in hand!" },
+    lugar = { "in the cargo hold", "behind the crates", "in the crow's nest", "under the deck", "in a locked cabin" },
+    coisa = { "a ship's log", "a spyglass", "a crate with no name", "a sailor's knot", "a compass rose" },
+}
+D.piratas = {
+    gosto = { "rum", "gunpowder", "an old coin", "salt beef", "map paper" },
+    cheiro = { "gunpowder", "a buried chest", "rum", "cannon smoke", "an old map" },
+    comparacao = { "a buried chest", "a map with an X", "a skull-and-crossbones flag", "a smuggler in the dark", "treasure hidden in a wall" },
+    exclamacao = { "Hide the map!", "Not gold. Books!", "Yo-ho-ho!", "Nobody saw a thing!" },
+    lugar = { "in a smugglers' cave", "under a palm tree", "on a ship with no flag", "at the bottom of a chest", "on a nameless island" },
+    coisa = { "a treasure map", "an eyepatch", "a doubloon", "a broken compass", "a chest with a false bottom" },
+}
+D.fronteira = {
+    gosto = { "campfire coffee", "dust", "jerky", "canteen water", "beans" },
+    cheiro = { "saddle leather", "a cold campfire", "dust", "gunpowder", "a sweaty horse" },
+    comparacao = { "a late stagecoach", "a stranger in the doorway", "a wanted poster", "a campfire nobody put out", "a prowling coyote" },
+    exclamacao = { "Check the exits, stranger!", "Hands up!", "Yee-haw!", "Nobody shoots a book!" },
+    lugar = { "in a saloon", "behind the bar", "on a stagecoach", "in the corral", "in a prairie cabin" },
+    coisa = { "a sheriff's star", "a wanted poster", "a worn saddle", "a spur", "a wide-brimmed hat" },
+}
+D.trens = {
+    gosto = { "coal", "soot", "station coffee", "rust", "travel bread" },
+    cheiro = { "engine smoke", "coal", "a freight car", "grease", "a leather seat" },
+    comparacao = { "a night train with no timetable", "a sealed freight car", "a whistle in the tunnel", "an empty platform", "a swapped suitcase" },
+    exclamacao = { "All aboard!", "Off at the next stop!", "Check the carriage!", "Choo-choo!" },
+    lugar = { "in a freight car", "on the train roof", "in a tunnel", "at an empty station", "under a seat" },
+    coisa = { "a ticket with no name", "a suitcase with a false bottom", "a station clock", "a whistle", "a torn timetable" },
+}
+D.detetives = {
+    gosto = { "stamp ink", "cold coffee", "chalk dust", "filing paper", "night-watch tea" },
+    cheiro = { "fog", "filing paper", "a wet overcoat", "chalk dust", "a locked police station" },
+    comparacao = { "a footprint in the mud", "a door locked from inside", "a broken alibi", "a magnifying glass on the margin", "a name crossed out of the register" },
+    exclamacao = { "Nobody leaves this room!", "A clue!", "That was planted!", "Read the footnote!" },
+    lugar = { "in a records room", "in a foggy alley", "behind a curtain", "at a crime scene", "in a police-station cellar" },
+    coisa = { "a magnifying glass", "a notebook", "a fingerprint", "a key with no owner", "an index card" },
+}
+D.coroas = {
+    gosto = { "banquet bread", "sealing wax", "cold stone", "goblet wine", "roast boar" },
+    cheiro = { "a torch", "cold stone", "old tapestry", "a dungeon", "a tower library" },
+    comparacao = { "a drawbridge going up", "a tower with one window", "a forgotten dungeon", "a tapestry hiding a door", "an empty suit of armour on watch" },
+    exclamacao = { "Raise the drawbridge!", "To the battlements!", "There's a door behind the tapestry!", "Let the tournament begin!" },
+    lugar = { "in a tower", "in a dungeon", "behind a tapestry", "on the battlements", "in a castle library" },
+    coisa = { "a coat of arms", "a wax seal", "a castle key", "a goblet", "a suit of armour" },
+}
+D.caes = {
+    gosto = { "dog biscuit", "a chewed bone", "bowl water", "fur", "a slobbery ball" },
+    cheiro = { "wet dog", "a collar", "a buried bone", "the backyard", "fur on the rug" },
+    comparacao = { "a bark over the wall", "a tail that can't keep a secret", "a nose sniffing at the cellar", "a guard dog asleep", "a pricked ear" },
+    exclamacao = { "Woof. So indiscreet.", "Keep away from the books!", "Sit! Not me. The dog.", "Shoo, dog!" },
+    lugar = { "in the backyard", "in a doghouse", "over the wall", "under the table", "in a kennel" },
+    coisa = { "a collar", "a rubber bone", "a bowl", "a leash", "a chewed ball" },
+}
+D.medicos = {
+    gosto = { "cough syrup", "a bitter pill", "ether", "iodine", "convalescent tea" },
+    cheiro = { "ether", "iodine", "alcohol", "boiled sheets", "hospital soap" },
+    comparacao = { "an illegible prescription", "a rising thermometer", "a night shift", "a filed medical record", "a cold stethoscope" },
+    exclamacao = { "Breathe in!", "Bed rest!", "Read the whole leaflet!", "Call the doctor!" },
+    lugar = { "in a ward", "in a consulting room", "on a stretcher", "in a waiting room", "in a hospital archive" },
+    coisa = { "a stethoscope", "a doctor's bag", "a package leaflet", "a thermometer", "a medical record" },
+}
+D.fantasmas = {
+    gosto = { "cold ash", "attic dust", "cold air", "cobweb", "a snuffed candle" },
+    cheiro = { "a snuffed candle", "a shut attic", "old smoke", "mothballs", "an old house's mildew" },
+    comparacao = { "a whisper in the cellar", "a page that turns on its own", "a door creaking on its own", "a portrait whose eyes follow you", "a cat nobody saw come in" },
+    exclamacao = { "Who's there?", "Three knocks on the wall!", "Not a ghost. A memory.", "What a chill!" },
+    lugar = { "in an abandoned mansion", "in the attic", "in a dark hallway", "behind a mirror", "on a creaking staircase" },
+    coisa = { "a candlestick", "a rusty chain", "an old portrait", "a music box", "an old sheet" },
+}
+D.espaco = {
+    gosto = { "tube food", "recycled air", "cold metal", "moon dust", "meteor dust" },
+    cheiro = { "ozone", "burnt wiring", "rocket fuel", "capsule air", "stardust" },
+    comparacao = { "a signal from far away", "a ship with no lights", "a station forgotten in orbit", "a nameless planet", "a star that has already gone out" },
+    exclamacao = { "Countdown!", "Zero gravity!", "Earth calling!", "Keep the star chart safe!" },
+    lugar = { "on a space station", "on the dark side of the moon", "in a capsule", "on Mars", "in a ship's hold" },
+    coisa = { "a star chart", "an astronaut's helmet", "a shortwave radio", "a flying saucer", "a black box" },
+}
+
+-- niche obsessions, batch 1 (BRAIN-EXPANSION.md §28-§30; approved 27/11/2026)
+D.clero = {
+    gosto = { "convent bread", "missal paper", "candle wax", "monastery soup", "copyist's ink" },
+    cheiro = { "sacristy wax", "parchment", "cloister stone", "a book of sermons", "a monastery library" },
+    comparacao = { "a monk copying by candlelight", "a sermon nobody heard", "an empty pulpit", "a far-off bell", "a missal with a note in the margin" },
+    exclamacao = { "Amen!", "Silence in the cloister!", "Keep the parchment safe!", "Ring the bell!" },
+    lugar = { "in a monastery library", "in a cloister", "in a sacristy", "in a monk's cell", "behind the altar" },
+    coisa = { "a missal", "a parchment", "a rosary", "a copyist's quill", "a book of sermons" },
+}
+D.revolucoes = {
+    gosto = { "printing ink", "shared bread", "street smoke", "pamphlet paper", "small-hours coffee" },
+    cheiro = { "fresh ink", "pamphlet paper", "smoke", "a crowded cellar", "a meeting candle" },
+    comparacao = { "a press hidden in the cellar", "a pamphlet folded in the scarf", "a meeting by candlelight", "a whispered password", "a door with three knocks" },
+    exclamacao = { "Put out the candle!", "Password?", "Pass it on!", "Nobody saw a thing!" },
+    lugar = { "in a secret print shop", "in a meeting cellar", "behind a bookcase", "on a barricade", "in a back-room tavern" },
+    coisa = { "a pamphlet", "a printing press", "a lead type", "a password in pencil", "a bundle of sheets" },
+}
+D.escolas = {
+    gosto = { "chalk", "a chewed pencil", "school lunch", "foolscap paper", "fountain-pen ink" },
+    cheiro = { "chalk", "an old exercise book", "a school library", "floor wax", "a used primer" },
+    comparacao = { "a lesson learned by heart", "an index copied by hand", "a test hidden in a desk", "a footnote nobody read", "a badly wiped blackboard" },
+    exclamacao = { "Present!", "Learn this by heart!", "Quiet in class!", "Read the index first!" },
+    lugar = { "in a classroom", "in a school library", "at the back desk", "in a boarding-school dormitory", "behind the blackboard" },
+    coisa = { "a primer", "an exercise book", "a ruler", "a blackboard eraser", "a school dictionary" },
+}
+D.jardins = {
+    gosto = { "mint", "wet earth", "dew", "a petal", "fruit off the tree" },
+    cheiro = { "watered soil", "roses", "jasmine", "tea leaves", "cut grass" },
+    comparacao = { "a flowerbed with a tin buried in it", "a garden wall with a loose brick", "a rosebush guarding the door", "a forgotten watering can", "a hedge too tall to see over" },
+    exclamacao = { "Mind the flowerbed!", "Nobody digs here!", "What a bloom!", "Watch the bee!" },
+    lugar = { "behind the hedge", "in a greenhouse", "under a rosebush", "on a garden bench", "in a walled orchard" },
+    coisa = { "a watering can", "a clay pot", "a gardener's trowel", "a buried tin", "a saved seed" },
+}
+D.cavalos = {
+    gosto = { "hay", "oats", "a sugar lump", "an apple", "road dust" },
+    cheiro = { "the stables", "harness leather", "hay", "straw", "a sweaty horse" },
+    comparacao = { "a gallop at night with no lantern", "a cart with a false bottom", "a neigh in the dark", "a horseshoe on stone", "a saddlebag full of paper" },
+    exclamacao = { "Giddy-up!", "Whoa!", "At a gallop!", "Nobody follows us!" },
+    lugar = { "in the stables", "on horseback", "in a barn", "in a stall", "on a dirt road" },
+    coisa = { "a horseshoe", "a saddlebag", "a rein", "a saddle", "a cart lantern" },
+}
+D.gatos = {
+    gosto = { "stolen fish", "warm milk", "fur", "cold ash", "chewed paper" },
+    cheiro = { "fur", "soot", "a cellar cushion", "an old ball of yarn", "fish" },
+    comparacao = { "a cat leaving the cellar with a page in its mouth", "a purr in the dark", "a row of cats reciting", "a whisker that knows the way", "a single eye shining" },
+    exclamacao = { "Meow!", "Psst, cats!", "Each one its own page!", "Nobody searches a cat!" },
+    lugar = { "in a warm cellar", "on top of the bookcase", "behind the bricks", "in a sunny window", "on someone's lap" },
+    coisa = { "a ball of yarn", "a bell with no clapper", "a folded page", "a saucer of milk", "an old scarf" },
+}
+D.ilhas = {
+    gosto = { "coconut water", "fish on the embers", "rainwater", "crab", "salt" },
+    cheiro = { "hot sand", "a beach fire", "seaweed", "raft timber", "palm trees" },
+    comparacao = { "a message in a bottle", "a hiding place only the tide knows", "a turtle climbing the beach", "a fire lit for nobody", "a ship that doesn't stop" },
+    exclamacao = { "A sail on the horizon!", "Put out the fire!", "Land ho!", "Hide the raft!" },
+    lugar = { "on a desert island", "in a beach cave", "on a reef", "in a castaway's hut", "up a palm tree" },
+    coisa = { "a message in a bottle", "a raft", "a castaway's diary", "a broken spyglass", "a buried biscuit tin" },
+}
+D.expedicoes = {
+    gosto = { "melted snow", "hardtack", "canteen tea", "tinned meat", "sand" },
+    cheiro = { "tent canvas", "ice", "kerosene", "camel", "dry wind" },
+    comparacao = { "a map with blank spaces", "a caravan on the horizon", "an expedition diary missing its last pages", "a sledge on the snow", "a flag on the summit" },
+    exclamacao = { "Onward!", "Write it in the diary!", "Water ahead!", "Nobody has come this far!" },
+    lugar = { "in a tent on the ice", "at an oasis", "in a caravan", "at base camp", "on top of a glacier" },
+    coisa = { "an expedition diary", "a compass", "an unfinished map", "a sledge", "a kerosene lantern" },
+}
+D.robos = {
+    gosto = { "machine oil", "rust", "cold metal", "a battery", "a spark" },
+    cheiro = { "oil", "a burnt circuit", "ozone", "a hot gear", "workshop dust" },
+    comparacao = { "an automaton that learned a whole book by heart", "a creaking gear", "a light blinking in its chest", "a tin voice", "a memory that won't erase" },
+    exclamacao = { "Beep-boop!", "Error! Error!", "Switch it off!", "Remember this!" },
+    lugar = { "in a workshop", "in a laboratory", "on an assembly line", "inside a box of parts", "in a factory cellar" },
+    coisa = { "a gear", "a winding key", "a punched card", "a circuit board", "a loose screw" },
+}
+D.prisoes = {
+    gosto = { "stale bread", "thin soup", "mug water", "rust off the bars", "mould" },
+    cheiro = { "damp stone", "old straw", "rust", "a cell candle", "paper hidden in a mattress" },
+    comparacao = { "a book hidden in a mattress", "marks on the wall counting the days", "a key turning in the lock", "a note passed through the bars", "a tunnel dug with a spoon" },
+    exclamacao = { "Silence in the cell!", "Hide the book!", "Rounds!", "Pass it through the bars!" },
+    lugar = { "in a cell", "in a dungeon", "behind bars", "in a prison yard", "in an escape tunnel" },
+    coisa = { "a bunch of keys", "a tin mug", "a folded note", "a chain", "a bent spoon" },
+}
+D.monstros = {
+    gosto = { "sulphur", "smoke", "a gnawed bone", "slime", "a scale" },
+    cheiro = { "sulphur", "a lair", "swamp slime", "smoke", "a beast's breath" },
+    comparacao = { "a shadow far too big in the cellar", "a roar behind the wall", "a claw scratching at the door", "a huge eye in the dark", "a monster that guards something too" },
+    exclamacao = { "Run!", "Don't wake it!", "What is that thing?!", "Stay behind me!" },
+    lugar = { "in a lair", "in a cave", "at the back of the cellar", "behind a false wall", "under the bridge" },
+    coisa = { "a scale", "a huge tooth", "a dragon's egg", "a claw", "a giant footprint" },
+}
+
+-- niche obsessions, batch 1 (BRAIN-EXPANSION.md §28-§30; approved 27/11/2026)
+D.livros = {
+    gosto = { "printing ink", "spine glue", "errata paper", "index dust", "title-page paper" },
+    cheiro = { "fresh ink", "stored paper", "a second-hand bookshop", "binding glue", "a drawer of manuscripts" },
+    comparacao = { "a footnote that saves the book", "an index learned by heart", "the printer's page", "an erratum pasted at the end", "a manuscript with scribbled margins" },
+    exclamacao = { "Read the errata!", "Keep the index!", "First edition!", "This one I save!" },
+    lugar = { "in a print shop", "in a second-hand bookshop", "behind a bookcase", "in a drawer of drafts", "in a publisher's cellar" },
+    coisa = { "an index", "an erratum slip", "a first edition", "a lead type", "a manuscript" },
+}
+D.musica = {
+    gosto = { "violin rosin", "a honey sweet", "sheet-music paper", "lukewarm tea", "piano wood" },
+    cheiro = { "rosin", "old sheet music", "piano felt", "theatre velvet", "a concert candle" },
+    comparacao = { "a song that keeps a whole book", "a piano playing upstairs", "a score hidden inside another", "a whistled password", "a note that keeps repeating" },
+    exclamacao = { "Encore!", "Softly!", "Learn the tune!", "Hush, it's starting!" },
+    lugar = { "in a theatre box", "behind the piano", "in an orchestra pit", "in a cellar with a violin", "in a bandstand" },
+    coisa = { "a score", "a tuning fork", "a music box", "a violin missing a string", "a metronome" },
+}
+D.sonhos = {
+    gosto = { "warm milk", "cloud", "cold ash", "pillow", "mist" },
+    cheiro = { "clean sheets", "dream smoke", "small-hours rain", "warm wool", "cool night air" },
+    comparacao = { "a dream of the old cellar", "a page that changes when you look again", "a staircase that never ends", "an old cat that only shows up in sleep", "a door that turns into another" },
+    exclamacao = { "Wake up!", "It was only a dream!", "What a nightmare!", "Five more minutes!" },
+    lugar = { "under the covers", "in a cellar that no longer exists", "in an endless hallway", "between sleep and waking", "deep in the cushion" },
+    coisa = { "a cushion", "a snuffed candle", "a dream diary", "a stray feather", "a ball of yarn" },
+}
+D.velhice = {
+    gosto = { "fennel tea", "biscuits from a tin", "warm milk", "chicken broth", "a peppermint" },
+    cheiro = { "mothballs", "a stored shawl", "old smoke", "a chest of drawers", "ointment" },
+    comparacao = { "a story told for the tenth time", "a creaking rocking chair", "a white whisker", "a rule only the old ones remember", "a grandfather clock" },
+    exclamacao = { "In my day…", "Oh, my back!", "Speak up!", "Have I told this one?" },
+    lugar = { "in a rocking chair", "by the fire", "in a care home", "on a porch", "in the warmest corner of the cellar" },
+    coisa = { "a walking stick", "a pair of glasses", "a knitted shawl", "a photo album", "a worn cushion" },
+}
+D.duplos = {
+    gosto = { "face powder", "false-moustache glue", "mask wax", "forged letter paper", "fake stamp ink" },
+    cheiro = { "a stored wig", "a dressing room", "disguise paint", "borrowed perfume", "a fogged mirror" },
+    comparacao = { "one cat going in and another coming out", "two identical portraits", "a forged signature", "a mirror that blinks first", "a disguise as an ordinary cat" },
+    exclamacao = { "It wasn't me!", "Which one is real?", "Take off the mask!", "Who saw me go in?" },
+    lugar = { "behind a mirror", "in a dressing room", "at a masked ball", "on the other side of the glass", "in a room with two portraits" },
+    coisa = { "a mask", "a false moustache", "a cracked mirror", "a forged paper", "a swapped scarf" },
+}
+D.viagem_tempo = {
+    gosto = { "rusty gears", "century dust", "watch metal", "ash from another time", "electricity" },
+    cheiro = { "clock oil", "ozone", "calendar paper", "century dust", "hot metal" },
+    comparacao = { "a clock running backwards", "a book not yet written", "a calendar with no year", "a page from a century that hasn't come", "a trembling clock hand" },
+    exclamacao = { "What year is it?", "Go back before the fire!", "I'm too late!", "The future isn't like that!" },
+    lugar = { "in a clock tower", "inside a time machine", "in the wrong century", "between yesterday and tomorrow", "in a cellar from before the fire" },
+    coisa = { "a pocket watch", "a torn-off calendar", "a lever", "a chronometer", "tomorrow's newspaper" },
+}
+D.sobrenatural = {
+    gosto = { "black-candle wax", "tea leaves", "incense", "still air", "coarse salt" },
+    cheiro = { "incense", "a burnt candle", "an old deck of cards", "velvet", "coarse salt at the door" },
+    comparacao = { "a table that moves because someone pushed it", "a cloudy crystal ball", "a swinging pendulum", "a card drawn upside down", "a shiver that warns you first" },
+    exclamacao = { "It's only a draught!", "Who knocked on the table?", "I felt it!", "Don't look back!" },
+    lugar = { "at a séance in half-light", "in a fortune-teller's tent", "around a round table", "in an occultist's study", "inside a circle of salt" },
+    coisa = { "a crystal ball", "a deck of cards", "a pendulum", "a black candle", "an amulet" },
+}
+D.classes = {
+    gosto = { "stale bread", "charity soup", "champagne", "potato peel", "watered milk" },
+    cheiro = { "tenement soup", "expensive perfume", "chimney smoke", "second-hand clothes", "a mansion library" },
+    comparacao = { "a mansion library nobody reads", "a book shared by three neighbours", "a pocket with a hole", "alms of a single page", "a mansion seen from the gutter" },
+    exclamacao = { "Spare a coin!", "What useless luxury!", "Books have no owners!", "Nothing left!" },
+    lugar = { "in a tenement", "in a mansion", "on the servants' stairs", "in a pawnshop", "in a boarding-house attic" },
+    coisa = { "an outstretched hat", "a coin with a hole", "a chandelier", "a pawn ticket", "a mended shoe" },
+}
+D.heranca = {
+    gosto = { "orphanage porridge", "testament sealing wax", "shared bread", "notary paper", "a saved sweet" },
+    cheiro = { "notary paper", "an old suitcase", "a kept portrait", "an orphanage dormitory", "signature ink" },
+    comparacao = { "a page inherited from an old cat", "a will read aloud", "a basket left on the doorstep", "a name pencilled on a suitcase", "a letter sealed until you grow up" },
+    exclamacao = { "Who inherits?", "Open the will!", "Now it's yours!", "I have nobody!" },
+    lugar = { "in an orphanage", "at a notary's", "in a relative's attic", "on a church doorstep", "in a cellar where the cats meet" },
+    coisa = { "a will", "a locket", "an inherited key", "a sealed letter", "an inherited scarf" },
+}
+D.matrimonio = {
+    gosto = { "day-old wedding cake", "cold tea", "wedding wine", "burnt toast", "a forgotten chocolate" },
+    cheiro = { "wilted orange blossom", "a stored veil", "a perfume that isn't from this house", "dinner going cold", "a hidden letter" },
+    comparacao = { "a letter hidden in a coat pocket", "a silence at dinner", "a ring taken off", "a crooked wedding portrait", "a locked drawer in the bedroom" },
+    exclamacao = { "I do!", "Whose letter is this?", "Silver anniversary!", "I saw everything. I won't tell." },
+    lugar = { "at an altar", "in a silent dining room", "in a guest room", "at a registry office", "under the couple's bed" },
+    coisa = { "a wedding ring", "a veil", "a hidden letter", "a wedding album", "a locked drawer" },
+}
+D.ruinas = {
+    gosto = { "tomb dust", "sand", "ancient stone", "papyrus", "resin" },
+    cheiro = { "a sealed tomb", "papyrus", "hot stone", "a windowless museum", "a buried library" },
+    comparacao = { "an inscription nobody can read any more", "a library under the sand", "a fallen column", "a door sealed for three thousand years", "a stone cat guarding the entrance" },
+    exclamacao = { "An inscription!", "Don't touch the sarcophagus!", "Someone remembered this!", "What a curse!" },
+    lugar = { "in a pyramid", "in a tomb", "in a ruined temple", "at a dig", "in a buried library" },
+    coisa = { "a papyrus", "a scarab", "a stone cat", "a sarcophagus", "a broken tablet" },
+}
+D.exilio = {
+    gosto = { "bread from another country", "ship's coffee", "harbour water", "remembered home cooking", "salt" },
+    cheiro = { "a cardboard suitcase", "a ship's hold", "a passport stamp", "earth from far away", "sea air" },
+    comparacao = { "a suitcase with a book at the bottom", "a letter that takes two months", "a name misspelled at customs", "a song from home nobody here knows", "a ship's hold full of people and books" },
+    exclamacao = { "Never again!", "Hide the book in the suitcase!", "Papers, please!", "One day I'll go back!" },
+    lugar = { "at a harbour", "in steerage", "at customs", "in an immigrants' boarding house", "across the ocean" },
+    coisa = { "a passport", "a cardboard suitcase", "a letter from home", "a creased photograph", "a handful of earth in a handkerchief" },
+}
+
 return D

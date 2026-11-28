@@ -60,7 +60,7 @@ B.fim.traco = {
 }
 B.fim.nota = { filhote = { "{n} patinhas de 5." }, adulto = { "{n} tijolos soltos de 5." }, velho = { "{n} brasas de 5." } }
 B.obsessao.nova = { "Não paro de pensar {tema}. Alguém plantou isso." }
-B.obsessao.troca = { "Entrou {agora_s}, saiu {antes_s}. Sem barulho, como contrabando." }
+B.obsessao.troca = { "Para dentro, {agora_s}. Para fora, {antes_s}. Sem barulho, como contrabando." }
 
 -- Lembranças (5b-3); as de clima (sombrio_desde…) estão desligadas em traca_lembrancas.lua
 B.lembranca.autor = { "{autor} de novo: o {n}º livro. A gente já sabe onde {autor} esconde as portas." }

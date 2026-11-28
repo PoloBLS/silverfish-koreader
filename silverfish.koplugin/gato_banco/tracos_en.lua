@@ -11,16 +11,16 @@ Gerado por tools/build_cat_traits.py a partir do choices-5a.md e do choices-5b3.
 
 local B = { rotulos = {}, falas = {}, diario = {} }
 
-B.rotulos.amarga = "NO ILLUSIONS"
-B.rotulos.otimista = "KEEPS AN EMBER"
-B.rotulos.medrosa = "EARS UP"
-B.rotulos.corajosa = "IN THE OPEN"
-B.rotulos.cinica = "ON GUARD"
-B.rotulos.romantica = "LOYAL TO THE END"
-B.rotulos.popular = "LIKES BESTSELLERS"
-B.rotulos.erudita = "OLD EDITIONS"
-B.rotulos.diurna = "DAY SHIFT"
-B.rotulos.noturna = "NIGHT SHIFT"
+B.rotulos.amarga = "JADED"
+B.rotulos.otimista = "HOPEFUL"
+B.rotulos.medrosa = "SKITTISH"
+B.rotulos.corajosa = "UNAFRAID"
+B.rotulos.cinica = "WARY"
+B.rotulos.romantica = "LOYAL"
+B.rotulos.popular = "POP"
+B.rotulos.erudita = "HIGHBROW"
+B.rotulos.diurna = "DAYTIME"
+B.rotulos.noturna = "NOCTURNAL"
 
 B.falas.amarga = {
     filhote = { "Everyone keeps dying in your books. I'm keeping count." },

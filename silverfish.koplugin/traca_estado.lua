@@ -768,7 +768,11 @@ local function sortearFalaPropria(B, s, agora, sorteio, dormir, tela)
         for _, h in ipairs(s.falas_recentes or {}) do recentes[h] = true end
         local function dita(chave) return recentes[chaveCurta(chave)] == true end
         local okM, Memoria = pcall(require, "traca_memoria")
-        local f, chave = Influencias.fala(s, dadosDaFala(s, sorteio, okM and Memoria), sorteio, situ, dita)
+        local dd = dadosDaFala(s, sorteio, okM and Memoria)
+        -- the blend's pair lines (BRAIN-EXPANSION §44), when it has an obsession and a company: before the influences
+        local fp, cp = Influencias.falaPar(s, dd, sorteio, situ, dita)
+        if fp then return fp, cp end
+        local f, chave = Influencias.fala(s, dd, sorteio, situ, dita)
         if f then return f, chave end
     end
     if fc and not forte and sorteio(10) <= 3 then return fc end
@@ -919,6 +923,9 @@ local function sortearFala(s, agora, sorteio, dormir, tela)
         local recentes = {}
         for _, h in ipairs(s.falas_recentes or {}) do recentes[h] = true end
         local function dita(chave) return recentes[chaveCurta(chave)] == true end
+        -- as falas de par da mistura (BRAIN-EXPANSION §44), quando ela tem obsessão e companhia: antes das influências
+        local fp, cp = Influencias.falaPar(s, dados, sorteio, situ, dita)
+        if fp then return fp, cp end
         local f, chave = Influencias.fala(s, dados, sorteio, situ, dita)
         if f then return f, chave end
     end

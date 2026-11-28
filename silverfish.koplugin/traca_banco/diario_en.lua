@@ -186,9 +186,9 @@ B.obsessao.nova = {
 }
 B.obsessao.troca = {
     "I used to think about {antes}. Now all I think about is {agora}. Blame you and your books.",
-    "Swapped obsessions: out goes {antes_s}, in comes {agora_s}.",
-    "{agora_s} has taken the place of {antes_s} in my head.",
-    "I don't think about {antes} so much anymore. Now it's {agora_s}, all the time.",
+    "Swapped obsessions: {antes_s} out, {agora_s} in.",
+    "Tidied my head again: {antes_s} to the back, {agora_s} to the front.",
+    "I don't think about {antes} so much anymore. Now I think about {agora}, all the time.",
 }
 
 -- Memories (traca_lembrancas.lua): {autor} {n} {livro} {mes} {nome} {tema} {de_tema} ----------------
@@ -241,6 +241,16 @@ B.lembranca.leve_desde = {
 B.lembranca.mais_leve = {
     "The lightest book we've ever read together. Suspicious.",
     "I've never eaten pages this sweet with you. I'll get cavities.",
+}
+
+-- The blend (BRAIN-EXPANSION §44, chosen by the user on 27/11/2026, traca/cartoes/rascunhos/mistura-diario.md):
+-- a note when the obsession's company changes. {tema}/{tema_s} the obsession, {comp}/{comp_s} the company,
+-- {antes}/{antes_s} the company that left.
+B.mistura = {
+    chega = { "I think about {tema}, of course. But there's a little corner that only thinks about {comp}." },
+    fica = { "I don't think about {comp} all the time any more. But I still do. One foot stayed there." },
+    troca = { "I think about {tema}, as always. But in the little corner: {antes_s} out, {comp_s} in." },
+    sai = { "Something tiptoed out of my head: {antes_s}. I didn't even say goodbye." },
 }
 
 return B

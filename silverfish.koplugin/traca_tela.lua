@@ -355,6 +355,8 @@ function TracaTela:paintTo(bb, x, y)
         self:pintarPercepcao(bb, s)
     elseif self.modo == "ninhada" then
         self:pintarNinhada(bb, s, agora)
+    elseif self.modo == "bookbrood" then
+        self:pintarBookbrood(bb)
     else
         self:pintarCasa(bb, s, agora)
     end
@@ -372,7 +374,7 @@ function TracaTela:alvo(x, y, w, h, acao)
 end
 
 local TITULOS = { caderno = T"CADERNO", diario = T"DIÁRIO", conquistas = T"CONQUISTAS", linhagem = T"LINHAGEM",
-                  percepcao = T"PERCEPÇÃO", ninhada = T"NINHADA" }
+                  percepcao = T"PERCEPÇÃO", ninhada = T"NINHADA", bookbrood = "BOOKBROOD" }
 
 function TracaTela:cabecalho(bb)
     self.camada = "topo"
@@ -452,6 +454,63 @@ function TracaTela:entrar(modo)
         self.n_sublinhados = n
     end
     self:atualizar()
+end
+
+-- BookBrood: a lista de espera do app (a engrenagem → BookBrood) --------------------------------------
+
+-- O endereço leva ?from=silverfish, que o site grava como a origem de quem entra na lista; em português, o site
+-- abre em português.
+local function enderecoBookbrood()
+    local Lingua = require("traca_lingua")
+    return "https://getbookbrood.com/?from=silverfish" .. (Lingua.eh("pt") and "&lang=pt" or "")
+end
+
+--- O QR do endereço, gerado pelo KOReader (ui/widget/qrwidget), centrado em `cx` (pixels) a partir de `y`, num
+-- quadrado de até `lado` pixels com a margem branca que os leitores de QR pedem. No modo noturno ele aparece
+-- como é, preto no branco, que é o que a câmera do celular lê melhor. Devolve a altura usada, ou nil sem QR
+-- (KOReader antigo).
+local function pintarQR(bb, texto, cx, y, lado)
+    local ok, QRWidget = pcall(require, "ui/widget/qrwidget")
+    if not ok or type(QRWidget) ~= "table" then return nil end
+    local margem = math.floor(lado / 12)
+    local okW, w = pcall(function()
+        return QRWidget:new{ text = texto, width = lado - 2 * margem, height = lado - 2 * margem,
+                             original_in_nightmode = true }
+    end)
+    -- sem a imagem, o KOReader não conseguiu gerar o código (QRWidget:init deixa self.image vazio)
+    if not okW or not w or not w.getSize or (w.image == nil and w.file == nil) then return nil end
+    local tam = w:getSize()
+    local caixa = tam.w + 2 * margem
+    local fundo = Screen.night_mode and Blitbuffer.COLOR_BLACK or Blitbuffer.COLOR_WHITE  -- aparece branco
+    bb:paintRect(cx - math.floor(caixa / 2), y, caixa, caixa, fundo)
+    local okP = pcall(w.paintTo, w, bb, cx - math.floor(tam.w / 2), y + margem)
+    if w.free then pcall(w.free, w) end
+    return okP and caixa or nil
+end
+
+function TracaTela:pintarBookbrood(bb)
+    local y = 90
+    local texto = maiusculas(T("Muita gente pediu a Traça no celular, então estou trabalhando nisso: o BookBrood. Nele "
+        .. "você vai poder registrar livros de papel, organizar sua biblioteca e muito mais, e vêm aí novas criaturas. "
+        .. "A Traça do KOReader continua existindo e recebendo atualizações."))
+    local altura = math.ceil(self:alturaTexto(texto, false, 14, 530))
+    local t = TextBoxWidget:new{ text = texto, face = self:face(false, 14), width = self:px(530) }
+    t:paintTo(bb, self.ox + self:px(44), self.oy + self:px(y))
+    t:free()
+    y = y + altura + 34
+    -- o pedido num balão como o da fala do bicho, com o rabinho apontando para o QR
+    local m = self:medirBalao(T"Aponte a câmera do celular para o código e entre na lista de espera.")
+    self:balao(bb, nil, nil, y, m)
+    y = y + m.H + 15 + 26
+    -- o QR num cartão, do maior tamanho que cabe até o endereço embaixo
+    local lado = math.min(340, 824 - 74 - y)
+    self:cartao(bb, 309 - lado / 2 - 10, y - 10, lado + 20, lado + 20, true)
+    local usado = pintarQR(bb, enderecoBookbrood(), self.ox + self:px(309), self.oy + self:px(y), self:px(lado))
+    if not usado then
+        -- sem QR: o endereço grande no meio do cartão
+        self:texto(bb, "GETBOOKBROOD.COM", 0, y + lado / 2 - 12, true, 20, PRETO, 309)
+    end
+    self:texto(bb, "GETBOOKBROOD.COM", 0, y + lado + 26, true, 16, PRETO, 309)
 end
 
 -- Tela inicial ------------------------------------------------------------------
@@ -666,6 +725,16 @@ end
 local MESES = {}
 for m in T"JAN FEV MAR ABR MAI JUN JUL AGO SET OUT NOV DEZ":gmatch("%S+") do MESES[#MESES + 1] = m end
 
+-- the obsession, and the blend's company when it has one (BRAIN-EXPANSION §44, user 27/11/2026):
+-- "OBCECADA PELO ESPAÇO + SERMÕES"
+-- In the brood card, which is narrow, the company goes on a line of its own (separado: returns the two parts).
+local function obsessaoComMistura(s, separado)
+    local r = string.format(Species.texto("obsessao"), maiusculas(Memoria.tema(s.tema_dominante, "por")))
+    local m = s.mistura and s.mistura ~= s.tema_dominante and ("+ " .. maiusculas(Memoria.nomeCurto(s.mistura))) or nil
+    if separado then return r, m end
+    return m and (r .. " " .. m) or r
+end
+
 function TracaTela:pintarDiario(bb, s)
     local y = 88
     -- "biblioteca interior" resumida: quem ela virou
@@ -674,13 +743,31 @@ function TracaTela:pintarDiario(bb, s)
     if a then
         resumo = string.format(T"DIVIDIDA ENTRE %s E %s", maiusculas(Memoria.NOMES_TEMA[a]), maiusculas(Memoria.NOMES_TEMA[b]))
     elseif s.tema_dominante then
-        resumo = string.format(Species.texto("obsessao"), maiusculas(Memoria.tema(s.tema_dominante, "por")))
+        resumo = obsessaoComMistura(s)
     end
-    -- o jeito que ela ficou com as suas leituras (até 2 traços; 1 quando já está dividida)
-    local jeito = Tracos.rotulos(s.tracos, a and 1 or 2)
+    -- o jeito que ela ficou com as suas leituras (até 2 traços; 1 quando já está dividida ou tem companhia)
+    local jeito = Tracos.rotulos(s.tracos, (a or s.mistura) and 1 or 2)
     if #jeito > 0 then resumo = (resumo and (resumo .. " · ") or "") .. table.concat(jeito, " · ") end
     resumo = resumo or T"AINDA SEM OPINIÕES. LEIA MAIS."
-    self:texto(bb, resumo, 20, y, true, 12, CINZA_55)
+    -- too wide for one line (long theme names, Spanish): two lines, broken at the last word that fits (28/11/2026)
+    local maxw = LARG - 40
+    if self:larguraTexto(resumo, true, 12) > maxw then
+        local l1, resto = "", nil
+        -- a "·" goes with the word after it, so no line ends on one
+        for palavra in resumo:gsub(" \194\183 ", " \194\183\1"):gmatch("%S+") do
+            palavra = palavra:gsub("\1", " ")
+            if resto then
+                resto = resto .. " " .. palavra
+            else
+                local t = l1 == "" and palavra or (l1 .. " " .. palavra)
+                if l1 == "" or self:larguraTexto(t, true, 12) <= maxw then l1 = t else resto = palavra end
+            end
+        end
+        self:texto(bb, l1, 20, y, true, 12, CINZA_55)
+        if resto then y = y + 18; self:texto(bb, resto, 20, y, true, 12, CINZA_55) end
+    else
+        self:texto(bb, resumo, 20, y, true, 12, CINZA_55)
+    end
     y = y + 26
 
     local entradas = {}
@@ -755,7 +842,8 @@ function TracaTela:cartoesStatus(bb, s, agora)
     if cheio > 0 then self:ret(bb, ix + 14, iy + 64, cheio, 6, PRETO) end
     self:retangulos(bb, ICONE_AMPULHETA, ix, iy, CINZA_55)
     -- até a borda do cartão (ix + 171), com folga
-    self:textoQueCabe(bb, string.format(Species.texto("paginas"), Desenho.milhar(s.paginas)), ix + 30, iy + 77, false, 10,
+    local fmt = (s.paginas == 1 and Species.texto("pagina")) or Species.texto("paginas")
+    self:textoQueCabe(bb, string.format(fmt, Desenho.milhar(s.paginas)), ix + 30, iy + 77, false, 10,
         CINZA_55, 137)
 end
 
@@ -1147,7 +1235,10 @@ end
 -- e tem brilhos; o ovo em segredo é a silhueta do ovo da traça inteiro, num cinza só e sem a sombra (07/11/2026),
 -- e o cadeado e o rótulo em cinza mais escuro.
 local CASA_PES, CASA_NOME = 98, 117 - 0.4 * 12
-local OVO_SEGREDO = { cor = Blitbuffer.Color8(0xC7), rgb = false }
+-- Uma tinta como as dos desenhos (cinza e lum): o miolo escuro da sombra, que o filtro abaixo deixa, passa por
+-- Desenho.pintarSombra, e sem lum a ninhada quebrava (26/11/2026). Escurecer o branco da casa em 0xC7 dá o mesmo
+-- cinza de antes.
+local OVO_SEGREDO = { cor = Blitbuffer.Color8(0xC7), rgb = false, cinza = true, lum = 0xC7 }
 -- brilhos do ovo pronto, em quadrados de 3 a partir do meio da casa: { dx, dy (do alto da casa), cruz? }
 local BRILHOS = { { -18, 34.5, true }, { 21.5, 30.5, false }, { 30.5, 51.5, true } }
 
@@ -1199,9 +1290,6 @@ function TracaTela:cartaoAtivo(bb, s, agora, y, h)
     espacado(self, bb, Species.texto("titulo") .. " · " .. (TITULO_FASE[fase.nome] or maiusculas(fase.titulo)),
         ix, y + 62, false, 12, CINZA_88, 3)  -- alto da letra a 8 do pé do nome
     local linhas = {}
-    if s.tema_dominante then
-        linhas[#linhas + 1] = string.format(Species.texto("obsessao"), maiusculas(Memoria.tema(s.tema_dominante, "por")))
-    end
     -- o jeito só quando já está marcado e só em palavras, nunca quanto (07/11/2026): até 2, numa linha
     if Tracos.banco() then  -- só a espécie que já tem palavras para o jeito (o gato, desde o lote 5a)
         local jeitos = Tracos.rotulos(s.tracos, 2)
@@ -1218,6 +1306,40 @@ function TracaTela:cartaoAtivo(bb, s, agora, y, h)
     for i, l in ipairs(linhas) do
         espacado(self, bb, cortar(self, l, false, 12, 1.5, iw), ix, linha_y - 28.4 - 16.4 * (#linhas - i), false, 12,
             PRETO, 1.5)
+    end
+    -- the obsession as tags (BRAIN-EXPANSION §44, user 27/11/2026): a small gray heading ("OBCECADA"), then the
+    -- obsession in a black tag like NA ATIVA and the blend's company in an outlined one; a tag that does not fit
+    -- goes whole to the next row, so a long niche is never cut. They sit above the traits line, if any.
+    if s.tema_dominante then
+        local temas = { s.tema_dominante }
+        if s.mistura and s.mistura ~= s.tema_dominante then temas[2] = s.mistura end
+        local tags, filas, fx = {}, 1, 0
+        for i, t in ipairs(temas) do
+            local txt = maiusculas(Memoria.nomeCurto(t))
+            local w = math.min(iw, larguraEspacada(self, txt, true, 11, 1) + 24)
+            if fx > 0 and fx + w > iw then filas, fx = filas + 1, 0 end
+            tags[i] = { txt = txt, x = fx, fila = filas, w = w, cheia = i == 1 }
+            fx = fx + w + 8
+        end
+        local pe = linha_y - 16 - (#linhas > 0 and 16.4 * #linhas + 4 or 0)  -- the tags' bottom
+        local topo = pe - filas * 24 - (filas - 1) * 6
+        -- the heading only when it clears the species line (two rows of tags and the traits leave no room; the
+        -- black tag still reads as the obsession)
+        if topo - 20 >= y + 86 then
+            espacado(self, bb, T"OBSESSÃO", ix, topo - 20, false, 12, CINZA_88, 3)  -- the same for every species
+        end
+        for _, g in ipairs(tags) do
+            local gx, gy = ix + g.x, topo + (g.fila - 1) * 30
+            local txt = cortar(self, g.txt, true, 11, 1, g.w - 24)
+            if g.cheia then
+                self:ret(bb, gx, gy, g.w, 24, PRETO)
+                espacado(self, bb, txt, gx + 12, gy + 4.5, true, 11, BRANCO, 1)
+            else
+                self:ret(bb, gx, gy, g.w, 2, PRETO); self:ret(bb, gx, gy + 22, g.w, 2, PRETO)
+                self:ret(bb, gx, gy, 2, 24, PRETO); self:ret(bb, gx + g.w - 2, gy, 2, 24, PRETO)
+                espacado(self, bb, txt, gx + 12, gy + 4.5, true, 11, PRETO, 1)
+            end
+        end
     end
     self:ret(bb, ix, linha_y, iw, 1.5, CINZA_BB)  -- mais fina que as bordas; 18 acima do AGORA
     espacado(self, bb, T"LENDO", ix, y + 195.6 - sobe, false, 12, CINZA_88, 3)
@@ -1670,6 +1792,12 @@ function TracaTela:menuAjustes()
         UIManager:close(dialogo)
         self:menuIdioma()
     end }})
+    -- o app do celular fica aqui, no fim dos ajustes, e não no ☰: não é uma seção do bicho (2.0.1)
+    table.insert(botoes, {{ text = T"BookBrood: a Traça no celular", callback = function()
+        UIManager:close(dialogo)
+        self.menu_aberto = false
+        self:entrar("bookbrood")
+    end }})
     if TracaTela.devLigado() then
         table.insert(botoes, {{ text = T"Modo dev…", callback = function()
             UIManager:close(dialogo)
@@ -1681,7 +1809,7 @@ function TracaTela:menuAjustes()
     UIManager:show(dialogo)
 end
 
---- Idioma: automático (segue o KOReader), português ou inglês. Vale depois de reiniciar.
+--- Idioma: automático (segue o KOReader) ou um de Lingua.IDIOMAS. Vale depois de reiniciar.
 function TracaTela:menuIdioma()
     local Lingua = require("traca_lingua")
     local atual = Lingua.escolha()
@@ -1692,13 +1820,18 @@ function TracaTela:menuIdioma()
             if valor == atual then return end
             Lingua.salvarEscolha(valor)
             UIManager:show(require("ui/widget/infomessage"):new{
-                text = "Reinicie o KOReader para trocar o idioma.\nRestart KOReader to change the language.",
+                text = "Reinicie o KOReader para trocar o idioma.\nRestart KOReader to change the language.\n"
+                    .. "Reinicia KOReader para cambiar el idioma.",
             })
         end }}
     end
     dialogo = ButtonDialog:new{
         title = T"Idioma da Traça",
-        buttons = { opcao(T"Automático (idioma do KOReader)", "auto"), opcao("Português", "pt"), opcao("English", "en") },
+        buttons = (function()
+            local b = { opcao(T"Automático (idioma do KOReader)", "auto") }
+            for _, i in ipairs(Lingua.IDIOMAS) do b[#b + 1] = opcao(i.nome, i.codigo) end
+            return b
+        end)(),
     }
     UIManager:show(dialogo)
 end
@@ -1835,17 +1968,40 @@ function TracaTela.devLigado()
     return lfs.attributes(DataStorage:getDataDir() .. "/traca/dev", "mode") == "file"
 end
 
+-- Other plugins can paint over this screen: on 28/11/2026 Simple UI's top-bar clock, at its minute tick, left
+-- "12:06 PM" over the creature's name (it refreshes its bar every minute whatever is on top). So while the screen
+-- is open it repaints itself right after each minute starts, and when it opens or the Kindle wakes.
+function TracaTela:limparPorCima()
+    if self._limpar then UIManager:unschedule(self._limpar) end
+    self._limpar = function()
+        self._limpar = nil
+        if UIManager.isWidgetShown and not UIManager:isWidgetShown(self) then return end
+        UIManager:setDirty(self, "ui")
+        self:limparPorCima()
+    end
+    UIManager:scheduleIn(62 - tonumber(os.date("%S")), self._limpar)
+end
+
+function TracaTela:onShow()
+    UIManager:setDirty(self, "ui")
+    self:limparPorCima()
+end
+
 function TracaTela:onSuspend()
     self:pararAnimacao()
+    if self._limpar then UIManager:unschedule(self._limpar); self._limpar = nil end
 end
 
 function TracaTela:onResume()
     self.anim_ate = nil
     self:reiniciar()
+    UIManager:setDirty(self, "ui")
+    self:limparPorCima()
 end
 
 function TracaTela:onCloseWidget()
     self:pararAnimacao()
+    if self._limpar then UIManager:unschedule(self._limpar); self._limpar = nil end
 end
 
 function TracaTela:onClose()

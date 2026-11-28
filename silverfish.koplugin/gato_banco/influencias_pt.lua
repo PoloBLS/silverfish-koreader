@@ -12,7 +12,7 @@ As 16 influências estão em quatro arquivos (infl_pt_1 a infl_pt_4), na ordem d
 ]]
 
 local influencias = {}
-for i = 1, 4 do
+for i = 1, 5 do
     for id, I in pairs(require("gato_banco.infl_pt_" .. i)) do influencias[id] = I end
 end
 

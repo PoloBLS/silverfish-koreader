@@ -45,15 +45,35 @@ function Vetor.brutos(L)
     for _, c in pairs(L.falou or {}) do falou = falou + c end
     local N = L.narrador or {}
     return {
-        lingua = (L.paginas_pt or 0) * 2 > P and "pt" or "en",
+        lingua = Lingua.doLivro(L, P),
         paginas = P,
         clima = (L.clima or 0) / P,
         dialogo = (L.dialogo or 0) / P,
         eventos = ev / P,
         frase = (L.palavras or 0) / math.max(1, L.frases or 0),
-        teatro = falou / P >= Vetor.TEATRO_FALAS,
+        teatro = falou / P >= Vetor.TEATRO_FALAS or Vetor.ehPeca(L, P),
         eu = (N.palavras or 0) > 0 and (N.eu or 0) / N.palavras or 0,
+        ttr = (L.ttr_soma or 0) / math.max(1, L.ttr_pags or 0),
+        exclam = (L.exclam or 0) / math.max(1, L.frases or 0),
     }
+end
+
+-- §15: o livro é peça quando uma forma de rótulo (a dele) aparece em boa parte das páginas, com um elenco
+-- pequeno que se repete. Título de peça ou lista de personagens baixam a exigência.
+Vetor.TEATRO_PAGINAS, Vetor.TEATRO_PAGINAS_COM_PISTA, Vetor.TEATRO_ELENCO = 0.2, 0.1, 0.5
+function Vetor.ehPeca(L, P)
+    if not L.teatro_pags then return false end
+    local lim = (L.titulo_peca or L.elenco) and Vetor.TEATRO_PAGINAS_COM_PISTA or Vetor.TEATRO_PAGINAS
+    for forma, pags in pairs(L.teatro_pags) do
+        if pags / P >= lim then
+            local lista, total = {}, 0
+            for _, c in pairs(L.teatro_rot[forma] or {}) do lista[#lista + 1] = c; total = total + c end
+            table.sort(lista, function(a, b) return a > b end)
+            local top = 0 for q = 1, math.min(12, #lista) do top = top + lista[q] end
+            if total > 0 and top / total >= Vetor.TEATRO_ELENCO then return true end
+        end
+    end
+    return false
 end
 
 local function desvios(valor, base)
@@ -66,15 +86,24 @@ function Vetor.de(L)
     local b = Vetor.brutos(L)
     if not b or b.paginas < Vetor.MIN_PAGINAS then return nil end
     local B = Vetor.BASE or {}
+    local P = B.por_lingua and B.por_lingua[b.lingua] or {}  -- língua com livro médio próprio (o espanhol)
     local v = {
         lingua = b.lingua, paginas = b.paginas, teatro = b.teatro,
         primeira = not b.teatro and b.eu >= Vetor.PRIMEIRA_PESSOA,
         tom = desvios(b.clima, B.clima and B.clima[b.lingua]),
-        dialogo = desvios(b.dialogo, B.dialogo),
-        eventos = desvios(b.eventos, B.eventos),
-        frase = desvios(b.frase, B.frase),
+        dialogo = desvios(b.dialogo, P.dialogo or B.dialogo),
+        eventos = desvios(b.eventos, P.eventos or B.eventos),
+        frase = desvios(b.frase, P.frase or B.frase),
         temas = {},
     }
+    v.marcas = {}
+    for k, base in pairs(B.marcas or {}) do
+        local taxa = ((L.marcas or {})[k] or 0) * 1000 / math.max(1, L.palavras or 0)
+        v.marcas[k] = desvios(taxa, base[b.lingua] or base.en)
+    end
+    for k, base in pairs(B.estilo or {}) do
+        v.marcas[k] = desvios(b[k] or 0, base[b.lingua] or base.en)
+    end
     local media = Vetor.BASE_TEMAS and Vetor.BASE_TEMAS[b.lingua] or {}
     for t, c in pairs(L.temas or {}) do
         local acima = c / b.paginas - (media[t] or 0)

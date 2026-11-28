@@ -192,9 +192,9 @@ B.obsessao.nova = {
 }
 B.obsessao.troca = {
     "Antes eu pensava {antes}. Agora só penso {agora}. Culpa sua e dos seus livros.",
-    "Troquei de obsessão: saiu {antes_s}, entrou {agora_s}.",
-    "{agora_s} tomou o lugar de {antes_s} na minha cabeça.",
-    "Já não penso tanto {antes}. Agora é {agora_s}, o tempo todo.",
+    "Troquei de obsessão: fora {antes_s}, dentro {agora_s}.",
+    "Arrumei a cabeça de novo: {antes_s} para o fundo, {agora_s} para a frente.",
+    "Já não penso tanto {antes}. Agora penso {agora}, o tempo todo.",
 }
 
 -- Lembranças (traca_lembrancas.lua): {autor} {n} {livro} {mes} {nome} {tema} {de_tema} --------------
@@ -248,6 +248,16 @@ B.lembranca.leve_desde = {
 B.lembranca.mais_leve = {
     "O livro mais leve que a gente já leu junto. Desconfio.",
     "Nunca comi páginas tão doces com você. Vou ter cárie.",
+}
+
+-- The blend (BRAIN-EXPANSION §44, chosen by the user on 27/11/2026, traca/cartoes/rascunhos/mistura-diario.md):
+-- a note when the obsession's company changes. {tema}/{tema_s} the obsession, {comp}/{comp_s} the company,
+-- {antes}/{antes_s} the company that left.
+B.mistura = {
+    chega = { "Penso {tema}, claro. Mas tem um cantinho que só pensa {comp}." },
+    fica = { "Já não penso {comp} o tempo todo. Mas ainda penso. Um pé ficou lá." },
+    troca = { "Penso {tema}, como sempre. Mas no cantinho: fora {antes_s}, dentro {comp_s}." },
+    sai = { "Uma coisa saiu de fininho da minha cabeça: {antes_s}. Nem me despedi." },
 }
 
 return B

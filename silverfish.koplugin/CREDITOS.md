@@ -4,7 +4,8 @@
 
 - **VADER** (inglês) — C.J. Hutto & E.E. Gilbert. *VADER: A Parsimonious Rule-based Model for Sentiment
   Analysis of Social Media Text*. ICWSM-14, 2014. Licença MIT. Copyright (c) 2016 C.J. Hutto.
-  https://github.com/cjhutto/vaderSentiment — usado em `traca_lexico_en.lua`.
+  https://github.com/cjhutto/vaderSentiment — usado em `traca_lexico_en.lua` e, adaptado para lemas em espanhol
+  (com as flexões geradas por `brood/tools/build_lexicon_es.py`), em `traca_lexico_es.lua`.
 - **SentiLex-PT 02** (português) — Paula Carvalho & Mário J. Silva. Licença Creative Commons Atribuição 4.0
   (CC-BY 4.0). https://doi.org/10.23728/b2share.93ab120efdaa4662baec6adee8e7585f — usado em
   `traca_lexico_pt.lua`, convertido (formas na grafia modernizada, só polaridade −1/+1) por

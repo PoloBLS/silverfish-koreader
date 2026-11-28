@@ -65,7 +65,9 @@ local function textoDoCartao(traca, linhas)
     local e = Estado.expressao(s, agora)
     local marca = table.concat({ Estado.fase(s).nome, tostring(e == "dormindo" or e == "casulo"), s.paginas or 0 }, ":")
     if cartao_cache.texto and cartao_cache.marca == marca and agora - cartao_cache.t < TROCA_SEGUNDOS then
-        return cartao_cache.texto, linhas(cartao_cache.texto)
+        -- a mesma fala, se ainda couber (num módulo mais estreito pode não caber: aí sorteia outra)
+        local n = linhas(cartao_cache.texto)
+        if n <= MAX_LINHAS then return cartao_cache.texto, n end
     end
     local texto, n = Estado.falaQueCabe(s, agora, linhas, MAX_LINHAS, TENTATIVAS)
     cartao_cache.texto, cartao_cache.marca, cartao_cache.t = texto, marca, agora
@@ -80,13 +82,53 @@ local function fonte(tam_px)
 end
 
 -- Cartão: a Traça à esquerda e um balão de pixels (rabinho apontando para ela) à direita.
-local Cartao = Widget:extend{ traca = nil, largura = 0 }
+-- O cartão segue o Tiny Critter do Simple UI (modules/critter/module_critter.lua): a altura é a da escala do
+-- módulo (o que a pessoa escolhe no Simple UI, vezes o fator de paisagem), o bicho ocupa no máximo 40% da
+-- largura, e o balão tem uma largura fixa para aquela coluna, que não muda de uma fala para outra (o bicho não
+-- pula de lugar). Num módulo de 1/2 ou 2/3 da linha o bicho diminui; num tão estreito que o balão não daria
+-- para ler, fica só o bicho, no meio. Em 100%, na linha inteira, é o cartão de sempre.
+local BICHO_FRACAO = 0.40      -- parte da largura que o bicho pode ocupar
+local BALAO_FRACAO = 0.55      -- largura do balão numa linha larga, em fração da tela (vezes a escala)
+local MIN_LETRAS = 24          -- o balão só aparece se couberem pelo menos estas letras nas suas 2 linhas
+
+--- A escala do módulo no Simple UI (1 = 100%), com o fator de paisagem.
+local function escalaDoModulo(ctx)
+    local pfx = ctx and ctx.pfx or "simpleui_hs_"
+    local ok, Config = pcall(require, "infra/sui_config")
+    local e = ok and type(Config) == "table" and Config.getModuleScale and tonumber(Config.getModuleScale(MODULO_ID, pfx))
+    return (e and e > 0 and e or 1) * (ctx and tonumber(ctx.landscape_factor) or 1)
+end
+
+--- Altura do cartão (a da linha): o lado do desenho em pixels inteiros, para ele sair nítido.
+local function alturaDoCartao(escala)
+    return math.max(1, math.floor(Screen:getHeight() * 0.16 * escala / Desenho.ALTURA)) * Desenho.ALTURA
+end
+
+local Cartao = Widget:extend{ traca = nil, largura = 0, ctx = nil }
 
 function Cartao:init()
-    self.u = math.max(2, math.floor(Screen:getWidth() / 618 * 3 + 0.5))   -- "pixel" do balão (3 pontos do Figma)
-    self.escala = math.max(2, math.floor(Screen:getHeight() * 0.16 / Desenho.ALTURA))
+    local e = escalaDoModulo(self.ctx)
+    self.u = math.max(2, math.floor(Screen:getWidth() / 618 * 3 * e + 0.5))   -- "pixel" do balão (3 pontos do Figma)
+    self.altura = alturaDoCartao(e)
+    -- o bicho: o maior tamanho em pixels inteiros que cabe na altura e em 40% da largura
+    self.escala = math.max(1, math.floor(math.min(self.altura, math.floor(self.largura * BICHO_FRACAO)) / Desenho.ALTURA))
     self.lado = self.escala * Desenho.ALTURA
-    self.altura = self.lado
+    -- o balão: o que sobra ao lado do bicho, até a largura de uma linha larga
+    local u = self.u
+    local livre = self.largura - self.lado - 6 * u        -- rabinho, folga e sombra
+    self.bw = math.max(0, math.min(math.floor(Screen:getWidth() * BALAO_FRACAO * e), livre))
+    self.pad = 4 * u
+    self.faces = { fonte(5 * u), fonte(4 * u) }
+    -- letras que cabem nas 2 linhas (largura média de uma letra da Silkscreen: 3/4 do tamanho)
+    local function letras(tam) return math.floor((self.bw - 2 * self.pad) / (tam * 0.75)) * MAX_LINHAS end
+    if letras(5 * u) >= MIN_LETRAS then self.face_min = 1
+    elseif letras(4 * u) >= MIN_LETRAS then self.face_min = 2
+    else
+        -- estreito demais para o balão: só o bicho, que pode usar a largura toda
+        self.bw = 0
+        self.escala = math.max(1, math.floor(math.min(self.altura, self.largura) / Desenho.ALTURA))
+        self.lado = self.escala * Desenho.ALTURA
+    end
 end
 
 function Cartao:getSize()
@@ -97,11 +139,29 @@ function Cartao:paintTo(bb, x, y)
     self.dimen = Geom:new{ x = x, y = y, w = self.largura, h = self.altura }
     local s, agora = self.traca.estado, os.time()
     Estado.passarTempo(s, agora)
-    Desenho.pintarSprite(bb, Estado.sprite(s, agora), x, y, self.escala)
+    if self.bw <= 0 then
+        -- só o bicho, no meio, em pé no chão do cartão
+        Desenho.pintarSprite(bb, Estado.sprite(s, agora), x + math.floor((self.largura - self.lado) / 2),
+            y + self.altura - self.lado, self.escala)
+        return
+    end
+    Desenho.pintarSprite(bb, Estado.sprite(s, agora), x, y + self.altura - self.lado, self.escala)
 
     local u, PRETO, BRANCO = self.u, Blitbuffer.COLOR_BLACK, Blitbuffer.COLOR_WHITE
     local bx = x + self.lado + 4 * u          -- começo do balão (o rabinho fica antes)
-    local bw = math.floor((self.largura - (bx - x) - 2 * u) * 0.72)  -- não ocupa a largura toda
+    local bw, pad = self.bw, self.pad
+    -- texto: pensamento dela, centralizado no balão, em no máximo 2 linhas. Sorteia uma fala que caiba; se
+    -- nenhuma couber, fonte um pouco menor e, por último, "…". O balão não muda de largura.
+    local face = self.faces[self.face_min]
+    local largura = bw - 2 * pad
+    local ok, texto, n = pcall(textoDoCartao, self.traca, function(t) return contarLinhas(t, face, largura) end)
+    if not ok then
+        logger.warn("Traça: falha ao escolher o texto do cartão:", texto)
+        texto, n = "…", 1
+    end
+    if (n or 0) > MAX_LINHAS and face == self.faces[1] then
+        if contarLinhas(texto, self.faces[2], largura) <= MAX_LINHAS then face = self.faces[2] end
+    end
     local bh = math.floor(self.altura * 0.62)
     local by = y + math.floor((self.altura - bh) / 2)
     local function r(rx, ry, rw, rh, cor) bb:paintRect(rx, ry, rw, rh, cor) end
@@ -123,19 +183,6 @@ function Cartao:paintTo(bb, x, y)
     r(bx - u, ty + 2 * u, u, u, PRETO)
     r(bx - u, ty, u, 2 * u, BRANCO)
     r(bx - 2 * u, ty + u, u, u, BRANCO)
-    -- texto: pensamento dela, centralizado no balão, em no máximo 2 linhas (escolhe uma fala que caiba;
-    -- se nenhuma couber, fonte um pouco menor e, por último, "…")
-    local pad = 4 * u
-    local face, largura = fonte(5 * u), bw - 2 * pad
-    local ok, texto, n = pcall(textoDoCartao, self.traca, function(t) return contarLinhas(t, face, largura) end)
-    if not ok then
-        logger.warn("Traça: falha ao escolher o texto do cartão:", texto)
-        texto, n = "…", 1
-    end
-    if (n or 0) > MAX_LINHAS then
-        local menor = fonte(4 * u)
-        if contarLinhas(texto, menor, largura) <= MAX_LINHAS then face = menor end
-    end
     local caixa = TextBoxWidget:new{
         text = texto,
         face = face,
@@ -160,9 +207,9 @@ local function criarModulo(traca)
     M.enabled_key = "traca_cartao_enabled"
     M.default_on = true
 
-    function M.build(w, _ctx)
+    function M.build(w, ctx)
         local ok, cartao = pcall(function()
-            local c = Cartao:new{ traca = traca, largura = w }
+            local c = Cartao:new{ traca = traca, largura = w, ctx = ctx }
             local ic = InputContainer:new{ dimen = Geom:new{ w = w, h = c.altura }, c }
             ic.ges_events = {
                 TapTraca = { GestureRange:new{ ges = "tap", range = function() return c.dimen end } },
@@ -180,8 +227,8 @@ local function criarModulo(traca)
         return cartao
     end
 
-    function M.getHeight(_ctx)
-        return math.max(2, math.floor(Screen:getHeight() * 0.16 / Desenho.ALTURA)) * Desenho.ALTURA
+    function M.getHeight(ctx)
+        return alturaDoCartao(escalaDoModulo(ctx))
     end
 
     function M.getMenuItems(_ctx_menu)
@@ -193,6 +240,23 @@ end
 
 -- Registro ------------------------------------------------------------------------
 
+-- O botão do Simple UI (ação rápida, que também pode virar aba da barra). true se registrou.
+local function registrarBotao(traca)
+    local ok_qa, QA = pcall(require, "features/sui_quickactions")
+    if not (ok_qa and type(QA) == "table" and QA.register) then return false end
+    local ok, err = pcall(QA.register, {
+        id = ACAO_ID,
+        label = T"Traça",
+        icon = traca.path .. "/icones/ovo.svg",
+        get_icon = function() return Integracao.icone(traca) end,
+        is_in_place = true,
+        is_async_in_place = true,
+        execute = function(_ctx) traca:onMostrarTraca() end,
+    })
+    if not ok then logger.warn("Traça: falha ao registrar o botão no Simple UI:", err) end
+    return ok
+end
+
 function Integracao.registrar(traca)
     local ok_reg, Registry = pcall(require, "modules/moduleregistry")
     if ok_reg and type(Registry) == "table" and Registry.register then
@@ -200,21 +264,14 @@ function Integracao.registrar(traca)
         if not ok then logger.warn("Traça: falha ao registrar o cartão no Simple UI:", err) end
     end
 
-    -- O botão usa um módulo maior do Simple UI; registra depois que tudo carregou.
-    UIManager:nextTick(function()
-        local ok_qa, QA = pcall(require, "features/sui_quickactions")
-        if not (ok_qa and type(QA) == "table" and QA.register) then return end
-        local ok, err = pcall(QA.register, {
-            id = ACAO_ID,
-            label = T"Traça",
-            icon = traca.path .. "/icones/ovo.svg",
-            get_icon = function() return Integracao.icone(traca) end,
-            is_in_place = true,
-            is_async_in_place = true,
-            execute = function(_ctx) traca:onMostrarTraca() end,
-        })
-        if not ok then logger.warn("Traça: falha ao registrar o botão no Simple UI:", err) end
-    end)
+    -- O botão entra já agora, e não no próximo tique (2.0.1): ao iniciar, o Simple UI apaga da barra de abas toda
+    -- ação que ainda não foi registrada (QA.sanitizeQASlots) e grava a barra sem ela. Os plugins iniciam em ordem
+    -- alfabética da pasta (silverfish.koplugin antes de simpleui.koplugin): registrado aqui, o botão já existe
+    -- quando o Simple UI confere a barra, e a aba não some mais a cada reinício. Registrar de novo é inofensivo.
+    if not registrarBotao(traca) then
+        -- o Simple UI ainda não está ao alcance: tenta de novo quando tudo tiver carregado
+        UIManager:nextTick(function() registrarBotao(traca) end)
+    end
 end
 
 return Integracao

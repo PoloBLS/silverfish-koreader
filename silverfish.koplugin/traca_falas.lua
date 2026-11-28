@@ -242,11 +242,14 @@ F.sonho = {
     },
 }
 
--- Em inglês, os mesmos bancos vêm de traca_en_livros.lua.
+-- Em outro idioma, os mesmos bancos vêm de traca_<código>_livros.lua.
 local EN = Lingua.conteudo("falas")
 if EN then
     F.ninfa, F.jovem, F.adulta, F.ancia, F.sonho = EN.ninfa, EN.jovem, EN.adulta, EN.ancia, EN.sonho
 end
+-- aberturas depois das quais o núcleo continua em minúscula, além das de sempre (traca_es_livros: "Creo que…")
+local CONTINUA = {}
+for _, a in ipairs(EN and EN.continua or {}) do CONTINUA[a] = true end
 
 -- ninfa usa F.ninfa, jovem F.jovem, adulta F.adulta, anciã F.ancia
 local POR_FASE = { ninfa = F.ninfa, jovem = F.jovem, adulta = F.adulta, ancia = F.ancia }
@@ -294,8 +297,9 @@ local function gerarDe(g, dados, sorteio)
     if a ~= "" and not nucleo:match("^{") and not nucleo:match("^I[%s']")
             and (a:sub(-1) == ":" or a:sub(-3) == "mas" or a:sub(-3) == "but" or a:sub(-1) == ","
             or a == "Sabia que…" or a == "Acho que…" or a == "Pensei bastante e" or a == "I think…"
-            or a == "I've thought about it and") then
+            or a == "I've thought about it and" or CONTINUA[a]) then
         nucleo = nucleo:gsub("^(%u)", string.lower)
+            :gsub("^(\194[\161\191])(%u)", function(m, c) return m .. c:lower() end)  -- "¿Tendrá…" no meio da fala
     end
     nucleo = nucleo:gsub("{(%a+)}", function(b) return dados[b] end)
     partes[#partes + 1] = nucleo

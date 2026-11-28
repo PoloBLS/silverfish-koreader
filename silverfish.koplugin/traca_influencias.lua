@@ -68,6 +68,7 @@ function Infl.perfilDe(v, eventos_por_pagina)
     f._sombrio, f._leve = sat(-(v.tom or 0), 2), sat(v.tom or 0, 2)
     f._frase_longa, f._frase_curta = sat(v.frase or 0, 2), sat(-(v.frase or 0), 2)
     f._teatro = v.teatro and 1 or 0
+    for k, z in pairs(v.marcas or {}) do f["_" .. k] = sat(z, 1.5) end
     f._primeira = v.primeira and 1 or 0
     local perfil = {}
     for _, I in ipairs(Infl.LISTA) do
@@ -320,6 +321,114 @@ function Infl.fala(s, dados, sorteio, situ, dita)
         texto = Infl.juntar(texto, fechos[sorteio(#fechos)]) or texto
     end
     return texto, "infl:" .. f[1]
+end
+
+-- The blend's pair lines (BRAIN-EXPANSION.md §44) -----------------------------------------------------------
+Infl.PAR = 3  -- while the creature has a company, a pair line takes 3 turns in 20, before the influences (user,
+             -- 28/11/2026: on every screen, noticeable but not excessive; 2 in 20 after them was barely seen)
+
+local pares = {}
+--- Pair lines in the current language (traca_banco/pares_pt.lua), or nil.
+function Infl.bancoPares()
+    local c = Species.current().id .. ":" .. Lingua.codigo()
+    if pares[c] == nil then
+        local ok, b = pcall(require, Species.bankModule("pares"))
+        pares[c] = ok and type(b) == "table" and type(b.pares) == "table" and b or false
+    end
+    return pares[c] or nil
+end
+
+-- the lines of the pair obsession + company: the pair as written, a shared pair (iguais), or the same pair with a
+-- niche read as its parent ("the frontier + the sermons" falls back to the frontier + faith)
+local function linhasDoPar(B, a, b)
+    local okM, Memoria = pcall(require, "traca_memoria")
+    local PAI = okM and Memoria.PAI_TEMA or {}
+    for _, par in ipairs({ { a, b }, { PAI[a] or a, b }, { a, PAI[b] or b }, { PAI[a] or a, PAI[b] or b } }) do
+        local x, y = par[1], par[2]
+        if x ~= y then
+            local k = x < y and (x .. "+" .. y) or (y .. "+" .. x)
+            k = (B.iguais or {})[k] or k
+            if B.pares[k] then return B.pares[k] end
+        end
+    end
+    return nil
+end
+
+--- A pair line, or nil: only while the creature has an obsession and a company (s.mistura), Infl.PAR turns in 20. The
+-- same rules as the influence lines (stage, situation, gaps, the Home's short lines, no repeating). A pair
+-- without lines of its own speaks the general mixed lines (B.gerais).
+function Infl.falaPar(s, dados, sorteio, situ, dita)
+    if not (s.tema_dominante and s.mistura) then return nil end
+    local B = Infl.bancoPares()
+    if not B then return nil end
+    sorteio = sorteio or math.random
+    if sorteio(20) > Infl.PAR then return nil end
+    local a, b = s.tema_dominante, s.mistura
+    local lista = linhasDoPar(B, a, b)
+    local valores = lacunas(s, dados, Infl.banco() or {})
+    if not lista then
+        -- a pair without lines of its own: the general mixed lines, filled with the two themes' vocabularies
+        -- (gosto_a, lugar_b…) and names ({a}, {em_b}…); a theme with no vocabulary leaves those lines out
+        lista = B.gerais
+        if not lista then return nil end
+        local okV, Voz = pcall(require, "traca_voz")
+        local okM2, Mem = pcall(require, "traca_memoria")
+        for lado, t in pairs({ a = a, b = b }) do
+            if okV then
+                for slot in pairs(Voz.SLOTS) do valores[slot .. "_" .. lado] = Voz.palavra(t, slot, sorteio) end
+            end
+            if okM2 then
+                valores[lado], valores["em_" .. lado], valores["de_" .. lado] = Mem.tema(t), Mem.tema(t, "em"), Mem.tema(t, "de")
+            end
+        end
+    end
+    -- a line about the book, a character or the author only when the book itself carries one of the two themes
+    -- (among its five strongest): the company may come from books read weeks ago
+    local L = s.ultimo_livro and s.livros and s.livros[s.ultimo_livro]
+    local okM, Memoria = pcall(require, "traca_memoria")
+    local PAI = okM and Memoria.PAI_TEMA or {}
+    local temas = {}
+    for t, p in pairs(L and L.temas or {}) do temas[#temas + 1] = { t, p } end
+    table.sort(temas, function(x, y) return x[2] > y[2] end)
+    local tem = false
+    for i = 1, math.min(5, #temas) do
+        local t = temas[i][1]
+        for _, alvo in ipairs({ s.tema_dominante, s.mistura }) do
+            if t == alvo or PAI[t] == alvo or PAI[alvo] == t then tem = true end
+        end
+    end
+    if not tem then valores.livro, valores.personagem, valores.autor = nil, nil, nil end
+    if situ and situ.tela == "home" then
+        -- the Home has room only for the short versions (each keeps its stage: an elder line is never a nymph's),
+        -- and the general ones too, filled with the two vocabularies, so the blend is seen there as well
+        local okV, Voz = pcall(require, "traca_voz")
+        local okM2, Mem = pcall(require, "traca_memoria")
+        for lado, tt in pairs({ a = a, b = b }) do
+            if okV then
+                for slot in pairs(Voz.SLOTS) do
+                    if not valores[slot .. "_" .. lado] then valores[slot .. "_" .. lado] = Voz.palavra(tt, slot, sorteio) end
+                end
+            end
+            if okM2 and not valores[lado] then
+                valores[lado], valores["em_" .. lado], valores["de_" .. lado] = Mem.tema(tt), Mem.tema(tt, "em"), Mem.tema(tt, "de")
+            end
+        end
+        local curtas = {}
+        local function junta(l)
+            for _, f in ipairs(l or {}) do
+                if f.curta then curtas[#curtas + 1] = { f.curta, quando = f.quando, fase = f.fase, curta = f.curta, longa = f[1] } end
+            end
+        end
+        if lista ~= B.gerais then junta(lista) end
+        junta(B.gerais)
+        lista = curtas
+    end
+    local f = escolher(lista, situ, valores, nil, sorteio, dita)
+    if not f then return nil end
+    if f.longa then return Infl.preencher(f.curta, valores), "infl:" .. f.longa end
+    -- on the Home (two lines), the short version, as the influences do
+    if situ and situ.tela == "home" then return Infl.preencher(f.curta or f[1], valores), "infl:" .. f[1] end
+    return Infl.preencher(f[1], valores), "infl:" .. f[1]
 end
 
 return Infl

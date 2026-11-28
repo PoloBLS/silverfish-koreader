@@ -25,8 +25,11 @@ return {
     { "fantasy", "epica" }, { "epic", "epica" }, { "imaginary wars", "epica" }, { "knights", "epica" },
     { "fantasia", "epica" }, { "epopeia", "epica" }, { "cavalaria", "epica" },
     -- mito e folclore
-    { "mytholog", "mito" }, { "legends", "mito" },  -- "legends", não "legend": "(Legendary character)" é Hamlet, Lear { "folklore", "mito" }, { "fairy tales", "mito" },
-    { "mitolog", "mito" }, { "lenda", "mito" }, { "folclore", "mito" }, { "contos de fada", "mito" },
+    -- "legends", não "legend": "(Legendary character)" é Hamlet, Lear. Até 28/11/2026 este comentário ficava no meio
+    -- da linha e engolia "folklore" e "fairy tales"; agora o conto de fadas tem influência própria (fadas, §10).
+    { "mytholog", "mito" }, { "legends", "mito" }, { "folklore", "mito" }, { "fairy tales", "fadas" },
+    { "mitolog", "mito" }, { "lenda", "mito" }, { "folclore", "mito" }, { "contos de fada", "fadas" },
+    { "cuentos de hadas", "fadas" },
     -- realismo mágico e fantástico
     { "magic realism", "magico" }, { "magical realism", "magico" }, { "fantastic fiction", "magico" },
     { "realismo magico", "magico" }, { "fantastico", "magico" },

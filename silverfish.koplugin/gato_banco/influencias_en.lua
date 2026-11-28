@@ -7,7 +7,7 @@ British spelling. The Rules of the Cellar keep the words of VOICE-CAT.md, sectio
 ]]
 
 local influencias = {}
-for i = 1, 4 do
+for i = 1, 5 do
     for id, I in pairs(require("gato_banco.infl_en_" .. i)) do influencias[id] = I end
 end
 

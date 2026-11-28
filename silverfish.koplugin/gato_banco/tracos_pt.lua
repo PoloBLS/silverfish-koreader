@@ -11,16 +11,16 @@ Gerado por tools/build_cat_traits.py a partir do choices-5a.md e do choices-5b3.
 
 local B = { rotulos = {}, falas = {}, diario = {} }
 
-B.rotulos.amarga = "SEM ILUSÕES"
-B.rotulos.otimista = "GUARDA UMA BRASA"
-B.rotulos.medrosa = "ORELHA EM PÉ"
-B.rotulos.corajosa = "A CÉU ABERTO"
-B.rotulos.cinica = "COM O PÉ ATRÁS"
-B.rotulos.romantica = "LEAL ATÉ O FIM"
-B.rotulos.popular = "GOSTA DE BEST-SELLER"
-B.rotulos.erudita = "EDIÇÕES ANTIGAS"
-B.rotulos.diurna = "TURNO DO DIA"
-B.rotulos.noturna = "TURNO DA NOITE"
+B.rotulos.amarga = "DESILUDIDO"
+B.rotulos.otimista = "ESPERANÇOSO"
+B.rotulos.medrosa = "ASSUSTADIÇO"
+B.rotulos.corajosa = "DESTEMIDO"
+B.rotulos.cinica = "DESCONFIADO"
+B.rotulos.romantica = "LEAL"
+B.rotulos.popular = "POP"
+B.rotulos.erudita = "ERUDITO"
+B.rotulos.diurna = "DIURNO"
+B.rotulos.noturna = "NOTURNO"
 
 B.falas.amarga = {
     filhote = { "Todo mundo morre nos seus livros. Tô contando." },

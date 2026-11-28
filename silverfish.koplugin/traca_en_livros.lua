@@ -198,10 +198,10 @@ EN.falas.sonho = {
             "…{coisa}… so big…",
             "…“{marcante}”… “{marcante}”… it won't leave my head…",
         },
-        fecho = { "<dominio:(a smell of {cheiro})|>", "<medrosa:(shivered with fear)|romantica:(smiled in her sleep)|>", "…zzz", "(rolled over)", "(antennae twitched)", "(sighed)" },
+        fecho = { "<dominio:(a smell of {cheiro})|>", "<medrosa:(shivered with fear)|romantica:(smiled in its sleep)|>", "…zzz", "(rolled over)", "(antennae twitched)", "(sighed)" },
     },
     velha = {
-        abertura = { "Zzz…", "Zzz… zzz…", "(snoring)", "(grumbling in her sleep)", "Hmph… zzz…", "<dominio:(snoring {lugar})|(snoring)>" },
+        abertura = { "Zzz…", "Zzz… zzz…", "(snoring)", "(grumbling in its sleep)", "Hmph… zzz…", "<dominio:(snoring {lugar})|(snoring)>" },
         nucleo = {
             "…grumbling about the state of literature…",
             "…the glue used to be better…",
@@ -226,7 +226,7 @@ EN.falas.sonho = {
             "…{coisa}… who left this here…",
             "…a whole book of “{marcante}”… how sleepy…",
         },
-        fecho = { "<dominio:(muttered something about {coisa})|>", "<amarga:(muttered a curse)|romantica:(sighed a name)|>", "…zzz", "(rolled over)", "(coughed in her sleep)", "(grumbled)" },
+        fecho = { "<dominio:(muttered something about {coisa})|>", "<amarga:(muttered a curse)|romantica:(sighed a name)|>", "…zzz", "(rolled over)", "(coughed in its sleep)", "(grumbled)" },
     },
 }
 
@@ -239,6 +239,9 @@ EN.memoria.NOMES = {
     familia = "family", infancia = "childhood", politica = "politics", ciencia = "science", solidao = "solitude",
     arte = "art", animais = "animals", noite = "the night", viagem = "travel", vinganca = "revenge",
     liberdade = "freedom", saber = "knowledge", medo = "fear",
+    navios = "ships", fronteira = "the frontier", trens = "trains", detetives = "detectives", coroas = "castles", caes = "dogs", piratas = "pirates", medicos = "doctors", fantasmas = "ghosts", espaco = "outer space",
+    clero = "sermons", revolucoes = "revolutions", escolas = "school", jardins = "gardens", cavalos = "horses", gatos = "cats", ilhas = "islands", expedicoes = "expeditions", robos = "robots", prisoes = "prisons", monstros = "monsters",
+    livros = "manuscripts", musica = "music", sonhos = "dreams", velhice = "old age", duplos = "doubles", viagem_tempo = "time travel", sobrenatural = "the supernatural", classes = "rich and poor", heranca = "orphans", matrimonio = "marriage", ruinas = "ruins", exilio = "exile",
 }
 
 EN.memoria.FALAS_EVENTO = {
@@ -258,7 +261,7 @@ EN.memoria.FALAS_NOVO = { "Someone called %s showed up. I already don't like the
 EN.memoria.FALAS_SUMIU = { "A whole chapter without %s. Suspicious.", "Where's %s? Just vanished like that?", "No %s this chapter. Strange. Or a relief." }
 EN.memoria.FALAS_AZEDOU = { "This chapter went sour.", "Everything got darker all of a sudden. I liked it. I mean, what a shame.", "The mood got heavy. I felt it in the glue." }
 EN.memoria.FALAS_ADOCOU = { "That chapter was light, actually. Suspicious.", "A sweet chapter. Someone will pay for it later.", "A little light. Don't get used to it." }
-EN.memoria.FALAS_VIROU = { "The book was about %s and this chapter only talked about %s.", "Change of subject: out goes %s, in comes %s." }
+EN.memoria.FALAS_VIROU = { "The book was about %s and this chapter only talked about %s.", "Change of subject: it stopped talking about %s and started on %s." }
 
 EN.memoria.FALAS_REFERENCIA = {
     jovem = {

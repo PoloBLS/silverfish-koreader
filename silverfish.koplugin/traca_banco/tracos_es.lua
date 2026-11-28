@@ -1,0 +1,438 @@
+--[[--
+Trait lines (Spanish). Adapts tracos_pt.lua, same structure.
+
+falas[pole][temperament]: what the silverfish says while the trait is marked.
+  temperament "jovem" = nymph and young (anxious, innocent); "velha" = adult and elder (cynical, well read).
+diario[pole][1|2|"volta"]: what it writes in the diary when the trait becomes marked (1), strong (2) or fades.
+  {livro} = the book it was eating when it changed.
+
+Never describe the reader as masculine or feminine: "tú", no gendered adjective, no "nosotras/nosotros".
+]]
+
+local B = { falas = {}, diario = {} }
+
+B.falas.amarga = {
+    jovem = {
+        "Ando triste y no sé por qué. Sospecho de tus libros.",
+        "Antes creía que todo terminaba bien. Me diste demasiados libros.",
+        "Hoy me desperté con sabor a tragedia en la boca.",
+        "No quiero estar triste. Pero solo me das papel mojado de lágrimas.",
+        "¿Existirá un libro en el que nadie muera? Pregunto por una amiga. Yo.",
+        "Estoy poniendo cara de quien leyó cosas pesadas. Porque las leí.",
+        "Ahora las comas me parecen lagrimitas.",
+        "Dame un libro con un perro feliz. Por favor. Solo uno.",
+        "Aprendí una palabra nueva: melancolía. Creo que ella me aprendió antes.",
+        "Comí tantos finales tristes que ya espero lo peor de cada capítulo.",
+        "Si lloro, es pegamento derritiéndose. No es llanto. Lo juro.",
+        "Hay días en que quisiera ser polilla de recetario.",
+        "Lees unas cosas muy tristes, ¿sabías? Yo sí. Me las como.",
+        "Tengo el corazón del tamaño de un punto final.",
+        "Cuando sea grande, quiero estar menos triste. O más gruñona. Da igual.",
+    },
+    velha = {
+        "¿Amarga? ¿Yo? Solo como lo que me das. Saca tus conclusiones.",
+        "Ya no espero un final feliz. Espero solo el final.",
+        "Toda página tiene un difunto escondido. Yo los encuentro todos.",
+        "La felicidad es un capítulo corto entre dos tragedias largas.",
+        "Me volví amarga como papel viejo. Culpa de tu estante.",
+        "El optimismo es falta de lectura. Yo leí demasiado.",
+        "Ofréceme un libro alegre y encuentro la tragedia entre líneas.",
+        "El mundo es una novela rusa sin índice.",
+        "Ya me reí una vez. Fue en un libro. Después alguien murió.",
+        "No soy pesimista. Estoy bien informada.",
+        "Mi cigarro imaginario sabe a luto.",
+        "La esperanza es la nota al pie que nadie lee.",
+        "Todo comienzo me parece la víspera de un entierro.",
+        "Si la vida fuera un libro, me saltaría al final. Son todos iguales.",
+        "Yo me pongo amarga y a ti te salen ojeras. Tus libros acaban con cualquiera.",
+    },
+}
+
+B.falas.otimista = {
+    jovem = {
+        "Hoy todo parece un buen capítulo. ¡Hasta la portada!",
+        "Creo que el mundo es más bonito de lo que dicen los villanos.",
+        "Me comí una página feliz y me quedé saltando entre las líneas.",
+        "Si este libro termina mal, lo reescribo en mi cabeza. Ya lo decidí.",
+        "Me está gustando todo. ¿Eso es peligroso? Parece peligroso.",
+        "Hoy hasta las notas al pie parecen sonreír.",
+        "Tus libros andan dulces. Me estoy malacostumbrando.",
+        "Creo que todo personaje merece un abrazo. Hasta los pesados.",
+        "Hoy creo en los finales felices. Mañana ya veremos.",
+        "El papel huele a primavera. O a moho feliz.",
+        "Si tuviera cola, la estaría moviendo.",
+        "Todo va a salir bien. Lo leí en algún lado. Creo que fue aquí.",
+        "Me gusta cuando el libro termina y nadie murió. Me gusta mucho.",
+        "Hoy soy una polilla de buen humor. Aprovecha.",
+        "Las letras están bailando. O soy yo la que baila.",
+    },
+    velha = {
+        "Estoy de buen humor. No lo divulgues, tengo una reputación.",
+        "Tus libros andan amables. Me estoy ablandando. Qué vergüenza.",
+        "Hoy creo en la humanidad. Un poquito, pero creo.",
+        "Al final la vida tiene buenos capítulos. Pocos, pero los tiene.",
+        "Me volví optimista. Debe ser la edad. O tu estante.",
+        "El mundo no es tan malo. Sigo prefiriendo los libros, pero no es tan malo.",
+        "Me andan dando páginas buenas. Casi creo en los finales felices.",
+        "Hoy sonreí. Nadie lo vio. Perfecto.",
+        "La esperanza es mi vicio nuevo. Después del cigarro imaginario.",
+        "Algunos finales son felices. Raro, pero pasa. Como hoy.",
+        "Estoy sospechosamente ligera. Debe haber sido ese libro.",
+        "Hoy no me voy a quejar de nada. Quizá de una coma.",
+        "El sol entró por el lomo. Lo dejé.",
+        "Lo admito: hay libros que hacen bien. No se lo cuentes a las otras polillas.",
+        "Me volví optimista. Si me pongo insoportable, la culpa es tuya.",
+    },
+}
+
+B.falas.medrosa = {
+    jovem = {
+        "¿Oíste eso? ¿Fue la página pasando sola?",
+        "No leas a oscuras, por favor. Yo también estoy aquí.",
+        "Desde ese libro duermo con una antena abierta.",
+        "Hay algo debajo de la solapa del libro. Lo siento.",
+        "Si aparece un fantasma, me pongo detrás de ti. ¿Trato hecho?",
+        "Hoy me dio miedo un signo de interrogación.",
+        "¿Puedes dejar la luz encendida? Solo hoy. Y mañana.",
+        "Cada capítulo nuevo es una puerta que rechina.",
+        "Me estoy volviendo miedosa. Solo me das cosas que asustan.",
+        "Vi una sombra en el margen. Era solo el margen. Creo.",
+        "No me gusta el silencio entre párrafos. Alguien podría estar ahí.",
+        "Si desaparezco, búscame en el índice. Ahí me escondo.",
+        "El corazón me late en cursiva. Del susto.",
+        "¿Por qué todo buen libro tiene un sótano?",
+        "Juro que la portada me guiñó un ojo.",
+    },
+    velha = {
+        "No tengo miedo. Tengo precauciones. Muchas.",
+        "Desde ese libro, reviso debajo de cada página antes de dormir.",
+        "Vieja y asustada. Lindo resultado de tus gustos literarios.",
+        "Oí pasos en el capítulo de arriba. Los ignoré. Mentira, no los ignoré.",
+        "Ya vi muertos caminando en tres libros tuyos. Ahora los veo en todos.",
+        "Desconfío de los pasillos, los sótanos y los narradores tranquilos.",
+        "Me volví miedosa. A mi edad.",
+        "Una página en blanco me asusta más que un monstruo. A veces.",
+        "Duermo con una antena afuera. Entrenamiento tuyo.",
+        "Toda casa antigua en tus libros tiene a alguien que nunca salió.",
+        "No leas en voz alta. Pueden oír.",
+        "¿Miedo? No. Solo fumo más rápido cuando el libro se oscurece.",
+        "Los sustos son siempre los mismos. Aun así, salto.",
+        "Si grito, fue el pegamento. No fui yo.",
+        "Mi valentía se acabó en el tercer libro de fantasmas.",
+    },
+}
+
+B.falas.corajosa = {
+    jovem = {
+        "¡Quiero ir al mar! No sé nadar, pero quiero.",
+        "Hoy me enfrentaría a un dragón. Pequeño. De papel.",
+        "Tus libros me ponen valiente. O tonta. Valiente-tonta.",
+        "Si el libro tiene un mapa, yo voy.",
+        "Hoy me enfrento a cualquier capítulo. Hasta a los que no tienen dibujos.",
+        "¡Salté tres líneas de una vez! ¡Aventura!",
+        "Cuando sea grande, quiero ser exploradora de estantes.",
+        "¿Me llevas en el próximo viaje? Quepo en el bolsillo.",
+        "Hoy subí hasta lo alto de la página sin mirar hacia abajo.",
+        "Me estoy volviendo valiente. Creo que fue ese libro del barco.",
+        "Si aparece un villano, le muerdo la espinilla.",
+        "La aventura es solo un capítulo en el que nadie vuelve temprano a casa.",
+        "Hoy crucé una página entera de tormenta.",
+        "Quiero ver el horizonte. Cualquiera. Hasta el del margen.",
+        "La valentía sabe a papel salado.",
+    },
+    velha = {
+        "Ya crucé océanos de papel. Un capítulo no me asusta.",
+        "Tus libros me dieron valor. Y reumatismo, de tanto viajar.",
+        "Que venga el monstruo. Ya comí cosas peores: prólogos.",
+        "Me volví valiente. A mi edad, eso se llama terquedad.",
+        "¿Naufragio? Ya sobreviví a tres. Todos tuyos.",
+        "El valor se aprende leyendo. Yo leí bastante.",
+        "Muéstrame el mapa. Yo decido si el viaje vale la pena.",
+        "Me enfrento a cualquier villano. Siempre que tenga buena prosa.",
+        "Fui miedosa. Después leí tus aventuras. Se me pasó.",
+        "El mar de tus libros me dejó salada como un bacalao.",
+        "Valentía es pasar la página sabiendo lo que viene.",
+        "Entre el peligro y el aburrimiento, elijo el peligro. Siempre.",
+        "Ya escalé montañas enteras de notas al pie.",
+        "Que venga la tormenta. Tengo un lomo firme.",
+        "Viajera jubilada. Solo si dejas de leer aventuras.",
+    },
+}
+
+B.falas.cinica = {
+    jovem = {
+        "Todo el mundo en tus libros quiere algo. Hasta los buenitos.",
+        "Empecé a desconfiar de los que sonríen mucho en los libros.",
+        "Nadie hace nada gratis, ¿verdad? Lo aprendí contigo.",
+        "El héroe ayudó porque quería la herencia. Está clarísimo.",
+        "Me estoy volviendo lista. O triste. Lista-triste.",
+        "¿El amor existe o es solo una forma de conseguir dote?",
+        "Desconfío hasta del narrador. Él también quiere algo.",
+        "Creía que los reyes eran buenos. Leí tus libros. No lo son.",
+        "Toda promesa en tus libros tiene letra chica.",
+        "Ahora cuento el dinero de los personajes. Antes contaba estrellas.",
+        "Nadie es inocente. Ni yo. Me comí una página que no era mía.",
+        "Si alguien es demasiado amable en el capítulo uno, es villano en el capítulo diez.",
+        "La política es una pelea con sombrero bonito.",
+        "Estoy aprendiendo a leer las intenciones. Son feas.",
+        "Ayer le creí a un personaje. Hoy me traicionó. Anotado.",
+    },
+    velha = {
+        "¿Amor? Un contrato con flores.",
+        "Todo héroe tiene un abogado y una deuda.",
+        "La bondad es solo una estrategia más lenta.",
+        "Tus libros me enseñaron: sigue el dinero. Siempre.",
+        "La revolución es cuando los tiranos nuevos estrenan sombreros nuevos.",
+        "Desconfío de cualquier personaje que no cobra nada.",
+        "El poder corrompe. Y los libros sobre el poder también.",
+        "Nadie se casa por amor en tus libros. Menos mal, sería inverosímil.",
+        "¿Cínica? Solo soy una lectora con memoria.",
+        "El villano al menos es honesto sobre lo que quiere.",
+        "Promesa de político y promesa de prólogo: nadie las cumple.",
+        "La gratitud dura un capítulo. La venganza, el libro entero.",
+        "Me volví cínica. Es el precio de leer a gente demasiado lista.",
+        "Toda herencia tiene un pariente esperando en las sombras.",
+        "¿Sentimientos? Prefiero el interés compuesto. Por lo menos crece.",
+    },
+}
+
+B.falas.romantica = {
+    jovem = {
+        "Creo que estoy enamorada. De quién, no sé. De un párrafo.",
+        "Cuando se miran en el libro, se me olvida masticar.",
+        "¿Algún día alguien me leerá con cariño?",
+        "Guardé en la panza esa carta de amor del capítulo.",
+        "Ando suspirando por nada. Culpa de tus novelas.",
+        "Si no terminan juntos, me como el final.",
+        "El amor en los libros huele a papel nuevo.",
+        "Hoy soñé con un marcapáginas lindo.",
+        "Creo que toda historia debería tener un beso. Al menos uno.",
+        "Me volví romántica. No te rías.",
+        "Los ojos de ella, los ojos de él… y yo aquí, solo antenas.",
+        "¿Las polillas se enamoran? Creo que sí.",
+        "Leí una declaración tan bonita que me tembló hasta el lomo.",
+        "El corazón tonto late en rima.",
+        "Quiero un final feliz. Con boda y todo.",
+    },
+    velha = {
+        "Me ablandé. Fueron tus novelas. No se lo cuentes a nadie.",
+        "Fui cínica. Entonces me diste cartas de amor. Qué golpe bajo.",
+        "Suspiré. Fue la edad. O ese capítulo.",
+        "El amor es una enfermedad literaria. Contagiosa. Me la pegaron.",
+        "Toda gran historia es una historia de amor mal resuelta.",
+        "Todavía creo en el amor. Discretamente. Sin testigos.",
+        "Si no terminan juntos, le escribo una carta al autor. Furiosa.",
+        "¿Romántica, yo? Solo los días hábiles. Y los fines de semana.",
+        "Vi a una pareja despedirse en el muelle y se me llenaron los ojos de pegamento.",
+        "Los poetas tenían razón. Qué irritante.",
+        "Amar es leer a alguien despacio.",
+        "A mi edad, el corazón late en notas al pie. Pero late.",
+        "Prefiero un amor imposible bien escrito a uno posible mal editado.",
+        "Me volví romántica. Voy a necesitar un cigarro y un soneto.",
+        "Guardo las cartas de amor de los libros. Las mías nunca llegaron.",
+    },
+}
+
+B.falas.popular = {
+    jovem = {
+        "¡Me gusta cuando el libro va rápido! Sin palabras difíciles.",
+        "Un capítulo cortito es como un caramelo: uno tras otro.",
+        "Hoy leí tanto diálogo que me volví parlanchina.",
+        "¿Para qué una palabra larga si la corta funciona?",
+        "Me están gustando los libros que no me hacen pensar mucho. ¿Eso está feo?",
+        "¡Acción, acción, acción! Mis antenas no paran.",
+        "Este ritmo me pone eléctrica.",
+        "Un buen libro es un libro que no puedo soltar. Literalmente: se me pegó.",
+        "Hoy solo quería aventura y palomitas. De papel.",
+        "No entendí una palabra difícil y ni falta hizo.",
+        "Me estoy volviendo rápida. Muerdo, trago, paso la página.",
+        "Los clásicos pueden esperar. ¡Este no!",
+        "Me gustan los libros que hablan como la gente.",
+        "Hoy leí sin parar. ¿Tendré un problema?",
+        "Si hay un giro inesperado, lo quiero. Dos, de preferencia.",
+    },
+    velha = {
+        "Lo confieso: me están gustando estas lecturas ligeras. No te acostumbres.",
+        "Nada de latín hoy. Solo tiros, besos y giros.",
+        "Me volví popular. La yo de antes estaría horrorizada.",
+        "Prosa simple. Se digiere fácil. Como una sopa.",
+        "No necesito metáforas para ser feliz. Necesito capítulos cortos.",
+        "Ya me comí a Proust. Hoy quiero una de detectives. Sin culpa.",
+        "Los libros de aeropuerto también alimentan. Menos, pero alimentan.",
+        "Me andan dando lecturas rápidas. Ahora tengo prisa hasta para quejarme.",
+        "Qué ritmo. Ni me dio tiempo de encender el cigarro.",
+        "El best seller es la comida rápida del estante. Y yo tengo hambre.",
+        "Simple, directo, adictivo. Como un mal hábito.",
+        "Mi erudición se tomó vacaciones. Vuelve cuando leas un clásico.",
+        "Me gusta cuando el autor no se cree la gran cosa. Raro y bueno.",
+        "Lectura ligera: la siesta de la literatura. Merecida.",
+        "Un capítulo más, y otro. Me convertí en lo que criticaba.",
+    },
+}
+
+B.falas.erudita = {
+    jovem = {
+        "Hoy aprendí tres palabras de más de cuatro sílabas. Me siento alta.",
+        "Creo que me estoy volviendo culta. Me comí una metáfora entera.",
+        "Tus libros tienen unas palabras que tengo que masticar dos veces.",
+        "Quiero leer un libro de filosofía. Solo para decir que lo leí.",
+        "Hoy usé la palabra “efímero”. Nadie se dio cuenta. Efímero.",
+        "Me estoy volviendo fina. Ahora solo como papel biblia.",
+        "¿Algún día voy a entender la poesía? Ya casi.",
+        "Los clásicos saben a biblioteca antigua. Me gusta.",
+        "Aprendí que “saudade” no tiene traducción. Yo tampoco.",
+        "Leí una frase tan larga que me dormí en medio y desperté al final.",
+        "Estoy coleccionando palabras difíciles en la panza.",
+        "Cuando sea grande, quiero dar clases en una enciclopedia.",
+        "El autor usó punto y coma tres veces. Me pareció elegante.",
+        "Hoy entendí una ironía. ¡Sola!",
+        "Ahora leo los prólogos. ¿Eso es ser adulta?",
+    },
+    velha = {
+        "Mi dieta ahora es de clásicos. Lo demás me da acidez.",
+        "Ya no acepto frases sin oración subordinada.",
+        "Me volví erudita. Nadie me entiende. Tal como lo planeé.",
+        "Cito a Montaigne en el desayuno. Nadie responde.",
+        "Leo lo difícil por principio. Y por vanidad.",
+        "Una buena coma vale más que mucha trama.",
+        "Me andan dando prosa densa. Me estoy volviendo insoportable. Gracias.",
+        "Las palabras largas bajan bien con un cigarro imaginario.",
+        "El best seller me ofende. Personalmente.",
+        "Filosofía por la mañana, poesía por la tarde, desprecio por la noche.",
+        "Releo para entender. Releo otra vez para discrepar.",
+        "Mi opinión tiene notas al pie. Tres, por lo menos.",
+        "La erudición es saber que no se sabe. En latín.",
+        "Me volví pedante. La culpa es tuya y de tus clásicos.",
+        "Hoy digerí un párrafo de dos páginas. Sin agua.",
+    },
+}
+
+B.falas.diurna = {
+    jovem = {
+        "¡Buenos días! Leer por la mañana sabe a pan calentito.",
+        "Me desperté temprano para esperarte. ¡Viniste!",
+        "Las letras por la mañana son más claritas.",
+        "El sol entró por el margen y estoy feliz.",
+        "Lectura de mañana, polilla de mañana. Trato hecho.",
+        "Hoy me desperté con el canto de los pájaros. Y del libro.",
+        "Por la mañana tengo valor para un capítulo difícil.",
+        "Me gusta cuando lees con café. El olor llega hasta aquí.",
+        "Por la mañana me vuelvo persona. Polilla, en este caso.",
+        "Empezar el día con papel es lo mejor.",
+        "Me dormí temprano para despertar contigo. Valió la pena.",
+        "Por la mañana las historias parecen más posibles.",
+        "Tú madrugas, yo también. Somos un equipo.",
+        "Los fantasmas de los libros no salen por la mañana. Perfecto.",
+        "Buenos días, libro. Buenos días, tú. Buenos días, yo.",
+    },
+    velha = {
+        "Lectura matinal. Civilizada. Como debe ser.",
+        "Me volví una polilla diurna. Una vergüenza para la especie.",
+        "Los libros son más honestos por la mañana. Todavía no han bebido.",
+        "Café, papel y silencio. La santísima trinidad.",
+        "Me acostumbré a leer temprano. Que la madrugada me perdone.",
+        "Prefiero la luz de la mañana. Muestra las erratas.",
+        "Me volviste diurna. Yo era una criatura de las sombras. Era.",
+        "Por la mañana el cinismo todavía se está despertando. Aprovecha.",
+        "La lectura antes del almuerzo vale el doble. Regla mía.",
+        "El sol en las páginas. No está tan mal.",
+        "Las polillas antiguas leían de noche. Yo leo con el panadero.",
+        "Soy una polilla de horarios. Qué decadencia.",
+        "Nada como un capítulo antes de que el mundo empiece a hablar.",
+        "Diurna. Quién lo diría. A mi madre le daría vergüenza.",
+        "Me despierto, como una página y me quejo del mundo. Rutina saludable.",
+    },
+}
+
+B.falas.noturna = {
+    jovem = {
+        "Nos volvimos criaturas de la noche, ¿no? Me gusta.",
+        "De madrugada las letras brillan más. O es la pantalla.",
+        "Ahora duermo de día. Como un murciélago. Un murciélago de papel.",
+        "La noche es cuando las historias se vuelven de verdad.",
+        "Me estoy volviendo nocturna. Mis ojeras de polilla crecieron.",
+        "Nadie lee tan tarde como tú y yo. Somos especiales.",
+        "Oigo mejor a los personajes cuando todo está callado.",
+        "Si bostezo, haz como que no viste.",
+        "Ya conozco los ruidos de la casa a medianoche.",
+        "La luna entra por la portada. Me quedo mirándola.",
+        "Leer de madrugada parece un secreto. Me gustan los secretos.",
+        "Creo que ahora soy una polilla-búho.",
+        "El mundo duerme y aquí se lee. Qué bien.",
+        "Mi reloj ahora es el final del capítulo.",
+        "La noche sabe a tinta fresca.",
+    },
+    velha = {
+        "Criatura de la noche. Como toda polilla decente.",
+        "La madrugada es cuando la literatura se quita el maquillaje.",
+        "Me volviste nocturna. Ya lo era. Lo empeoraste.",
+        "Insomnio y libros: un matrimonio antiguo, feliz y destructivo.",
+        "De día finjo ser civilizada. De noche leo.",
+        "Los mejores capítulos se leen cuando todos ya se rindieron.",
+        "Mi cigarro imaginario rinde más después de medianoche.",
+        "Dormir es para quien ya lo leyó todo. No es nuestro caso.",
+        "La noche tiene menos testigos y más verdad.",
+        "Lectura nocturna, polilla nocturna. Nadie nos salva.",
+        "Los fantasmas de los libros son mi compañía de las tres de la mañana.",
+        "Ya vi salir el sol por encima de la última página. Dos veces. Esta semana.",
+        "La noche me volvió filósofa. El día me va a volver gruñona otra vez.",
+        "Silencio, luz baja, un capítulo más. Liturgia.",
+        "Duermo cuando el libro me deja. Casi nunca me deja.",
+    },
+}
+
+-- Diary: when the trait becomes marked (1), strong (2) or fades ("volta").
+B.diario.amarga = {
+    [1] = { "Ando amarga. Creo que fue “{livro}”. O la vida. Pero fue “{livro}”.",
+            "Me di cuenta de que ya no espero finales felices. Culpa de los libros que me das." },
+    [2] = { "Estoy amarga como papel quemado. Ninguna lectura me consuela.",
+            "Hoy me di cuenta: me volví pesimista del todo. Tus libros hicieron un buen trabajo." },
+    volta = { "Creo que la tristeza pasó. Por ahora.", "Hoy no estoy amarga. Qué raro. Lo anoté para no olvidarlo." },
+}
+B.diario.otimista = {
+    [1] = { "Llevo días de buen humor. Sospecho de “{livro}”.", "Empecé a creer en los finales felices. Qué peligro." },
+    [2] = { "Me volví optimista. Si me oyes silbando, haz como que no oíste.", "Estoy demasiado ligera. Tus libros andan demasiado dulces." },
+    volta = { "El buen humor se fue. Volví a lo normal: desconfiada.", "Ya no estoy tan optimista. El estante volvió a pesar." },
+}
+B.diario.medrosa = {
+    [1] = { "Creo que me estoy volviendo miedosa. Culpa de “{livro}”.", "Hoy salté del susto por una coma. Eso es nuevo." },
+    [2] = { "Tengo miedo de todo. Hasta de la portada. Gracias por tus gustos.", "Duermo con la luz de la pantalla encendida. Me volví una polilla asustada." },
+    volta = { "El miedo pasó. Ya solo miro debajo de las páginas una vez por noche.", "Ya no tengo miedo. Casi." },
+}
+B.diario.corajosa = {
+    [1] = { "Me estoy volviendo valiente. Debe haber sido “{livro}”.", "Hoy encaré un capítulo de tormenta sin pestañear." },
+    [2] = { "Me volví aventurera. Dame un mapa y un libro y desaparezco.", "Ya nada me asusta. Tus libros me dieron una coraza gruesa." },
+    volta = { "La valentía se tomó un descanso.", "Volví a ser una polilla común. Sin espada, sin mapa." },
+}
+B.diario.cinica = {
+    [1] = { "Empecé a desconfiar de todo el mundo. Gracias, “{livro}”.", "Ahora busco el interés detrás de cada amabilidad." },
+    [2] = { "Me volví cínica con carnet y todo. Tus libros me enseñaron a seguir el dinero.", "Ya no le creo a nadie. Ni al narrador." },
+    volta = { "Volví a creer en alguien. Poco, pero creí.", "El cinismo dio una tregua." },
+}
+B.diario.romantica = {
+    [1] = { "Creo que me estoy volviendo romántica. Culpa de “{livro}”.", "Hoy suspiré. Sin motivo. Con motivo: un capítulo." },
+    [2] = { "Me volví una romántica perdida. Que me den un soneto y un pañuelo.", "Mi corazón de polilla está blando como papel mojado." },
+    volta = { "El romanticismo pasó. Menos mal. O qué pena.", "Ya no suspiro por nada. Solo a veces." },
+}
+B.diario.popular = {
+    [1] = { "Me andan gustando las lecturas rápidas. Culpa de “{livro}”.", "Me di cuenta de que ya me salto las descripciones largas. Antes no lo hacía." },
+    [2] = { "Me volví lectora de best sellers. Mi erudición presentó la renuncia.", "Ahora solo quiero ritmo. Las palabras difíciles me dan pereza." },
+    volta = { "Volví a tenerle paciencia a la frase larga.", "Ya no tengo tanta prisa por leer." },
+}
+B.diario.erudita = {
+    [1] = { "Me estoy volviendo culta. Debe haber sido “{livro}”.", "Me di cuenta de que ahora cito autores. Qué horror. Qué delicia." },
+    [2] = { "Me volví erudita. Nadie me entiende, como debe ser.", "Ahora solo digiero frases con oración subordinada. Tus libros me arruinaron." },
+    volta = { "La erudición se tomó un descanso.", "Volví a disfrutar de las frases cortas." },
+}
+B.diario.diurna = {
+    [1] = { "Me volví polilla de la mañana. Qué raro para una polilla.", "Me di cuenta de que me despierto con el sol, igual que tú." },
+    [2] = { "Soy una polilla diurna. Las otras polillas se ríen de mí.", "Leo con el desayuno. Se volvió un ritual." },
+    volta = { "Ya no soy tan de mañana.", "Los horarios se desordenaron otra vez." },
+}
+B.diario.noturna = {
+    [1] = { "Me volví criatura de la noche. Culpa tuya y de tus madrugadas.", "Me di cuenta de que solo me despierto de verdad después de las diez de la noche." },
+    [2] = { "Soy nocturna del todo. El sol me ofende.", "La madrugada se volvió mi casa. La tuya también, por lo visto." },
+    volta = { "Volví a dormir de noche. Qué aburrido.", "Ya no soy tan nocturna." },
+}
+
+return B
