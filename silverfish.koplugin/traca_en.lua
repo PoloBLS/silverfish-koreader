@@ -198,6 +198,13 @@ EN.ui = {
     ["A Traça teve um problema e vai ficar quieta até você reiniciar o KOReader. Sua leitura não foi afetada."] =
         "The silverfish ran into a problem and will stay quiet until you restart KOReader. Your reading wasn't affected.",
     ["A Traça tropeçou. Toque para fechar."] = "The silverfish tripped. Tap to close.",
+    -- what traca_carregador.lua finds about the plugin's own files (2.0.2)
+    ["A atualização da Traça não terminou: alguns arquivos dela estão faltando ou são de outra versão. Instale a Traça de novo. Sua criatura está segura."] =
+        "Silverfish's update didn't finish: some of its files are missing or from another version. Please install Silverfish again. Your creature is safe.",
+    ["Encontrei outra pasta da Traça: %s (versão %s). Só esta (versão %s) vai rodar. Pode apagar a outra; sua criatura não fica nela."] =
+        "Found another Silverfish folder: %s (version %s). Only this one (version %s) will run. You can delete the other one; your creature isn't kept there.",
+    ["A Traça foi atualizada com o KOReader aberto. Reinicie o KOReader para terminar."] =
+        "Silverfish was updated while KOReader was open. Restart KOReader to finish.",
     ["Falha de teste: ligada"] = "Test failure: on", ["Falha de teste: desligada"] = "Test failure: off", ["Sair do teste (volta ao normal)"] = "Leave test (back to normal)",
     ["Exportar telas (PNG)"] = "Export screens (PNG)", ["%d telas salvas em %s"] = "%d screens saved to %s",
     ["Exportar todas as simulações"] = "Export all simulations",

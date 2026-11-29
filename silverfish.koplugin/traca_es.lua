@@ -200,6 +200,13 @@ ES.ui = {
     ["A Traça teve um problema e vai ficar quieta até você reiniciar o KOReader. Sua leitura não foi afetada."] =
         "La Polilla tuvo un problema y se quedará quieta hasta que reinicies KOReader. Tu lectura no se vio afectada.",
     ["A Traça tropeçou. Toque para fechar."] = "La Polilla tropezó. Toca para cerrar.",
+    -- what traca_carregador.lua finds about the plugin's own files (2.0.2)
+    ["A atualização da Traça não terminou: alguns arquivos dela estão faltando ou são de outra versão. Instale a Traça de novo. Sua criatura está segura."] =
+        "La actualización de la Polilla no terminó: faltan algunos de sus archivos o son de otra versión. Instala la Polilla de nuevo. Tu criatura está a salvo.",
+    ["Encontrei outra pasta da Traça: %s (versão %s). Só esta (versão %s) vai rodar. Pode apagar a outra; sua criatura não fica nela."] =
+        "Encontré otra carpeta de la Polilla: %s (versión %s). Solo esta (versión %s) va a funcionar. Puedes borrar la otra; tu criatura no se guarda ahí.",
+    ["A Traça foi atualizada com o KOReader aberto. Reinicie o KOReader para terminar."] =
+        "La Polilla se actualizó con KOReader abierto. Reinicia KOReader para terminar.",
     ["Falha de teste: ligada"] = "Falla de prueba: activada", ["Falha de teste: desligada"] = "Falla de prueba: desactivada", ["Sair do teste (volta ao normal)"] = "Salir de la prueba (vuelve a lo normal)",
     ["Exportar telas (PNG)"] = "Exportar pantallas (PNG)", ["%d telas salvas em %s"] = "%d pantallas guardadas en %s",
     ["Exportar todas as simulações"] = "Exportar todas las simulaciones",

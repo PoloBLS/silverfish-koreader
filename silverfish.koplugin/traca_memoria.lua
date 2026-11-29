@@ -1289,12 +1289,8 @@ M._personagensNovo = personagensNovo
 
 --- Livro terminado: guarda só a lista final de personagens e lugares e apaga as evidências (o estado salvo
 -- não cresce a cada livro). Numa releitura, as evidências recomeçam.
-function M.congelarNomes(L, livro)
-    if not L or not L.nomes then return end
-    local lista, lugares = personagensNovo(L, livro)
-    L.personagens_fim, L.lugares_fim = lista, lugares
-    L.nomes, L.caixa, L.juntos, L.nomes_versao, L.aura = nil, nil, nil, nil, nil
-    -- each chapter keeps only its 4 main characters (§43): enough for memories of who was where, a third the size
+-- each chapter keeps only its 4 main characters (§43): enough for memories of who was where, a third the size
+local function podarCapitulos(L)
     for _, C in pairs(L.caps or {}) do
         local l = {}
         for nome, n in pairs(C.pers or {}) do l[#l + 1] = { nome, n } end
@@ -1304,6 +1300,61 @@ function M.congelarNomes(L, livro)
             for i = 1, 4 do C.pers[l[i][1]] = l[i][2] end
         end
     end
+end
+
+function M.congelarNomes(L, livro)
+    if not L or not L.nomes then return end
+    local lista, lugares = personagensNovo(L, livro)
+    L.personagens_fim, L.lugares_fim = lista, lugares
+    L.nomes, L.caixa, L.juntos, L.nomes_versao, L.aura = nil, nil, nil, nil, nil
+    podarCapitulos(L)
+end
+
+-- A book being read keeps the evidence of every name it meets (L.nomes, L.caixa, L.juntos, L.aura) until it ends.
+-- A book left unfinished kept all of it forever, and the whole save is written every few pages: with many books
+-- left halfway the save reached megabytes and each write took seconds on an e-reader (GitHub issue #8, measured on
+-- 28/11/2026: 5 MB, 4 s a write on a Kindle Paperwhite 11). Books away from the LIVROS_ABERTOS most recently read
+-- keep only their NOMES_PARADO most mentioned names, with all their evidence: the characters stay known, and
+-- reading the book again carries on from there, by the same rules.
+M.LIVROS_ABERTOS, M.NOMES_PARADO = 3, 100
+
+--- Keeps the `maximo` most mentioned names of a book still being read (and what they need); true if it trimmed.
+function M.enxugarNomes(L, maximo)
+    if not (L and L.nomes) then return false end
+    local formas = {}
+    for forma, N in pairs(L.nomes) do formas[#formas + 1] = { forma, N.n or 0 } end
+    if #formas <= maximo then return false end
+    table.sort(formas, function(a, b) return a[2] > b[2] or (a[2] == b[2] and a[1] < b[1]) end)
+    local fica = {}
+    for i = 1, maximo do fica[formas[i][1]] = true end
+    for forma in pairs(L.nomes) do if not fica[forma] then L.nomes[forma] = nil end end
+    local usadas = {}
+    for forma in pairs(L.nomes) do for _, w in ipairs(palavrasDe(forma)) do usadas[w] = true end end
+    for w in pairs(L.caixa or {}) do if not usadas[w] then L.caixa[w] = nil end end
+    for par in pairs(L.juntos or {}) do
+        local a, b = par:match("^(.-)\t(.*)$")
+        if not (L.nomes[a] and L.nomes[b]) then L.juntos[par] = nil end
+    end
+    for nome in pairs(L.aura or {}) do if not L.nomes[nome] then L.aura[nome] = nil end end
+    -- the chapters stay whole: who is in most of them makes the protagonist, and the book may be read on
+    L.nomes_versao = (L.nomes_versao or 0) + 1  -- the cast lookup's cache sees the change
+    return true
+end
+
+--- Trims the books with name evidence that are not the one open (`atual`) nor among the most recently read
+-- (M.LIVROS_ABERTOS counts the open one). Called before each save; a book already trimmed costs nothing.
+-- Returns how many books it trimmed.
+function M.enxugarParados(s, atual)
+    local outros = {}
+    for nome, L in pairs(s and s.livros or {}) do
+        if type(L) == "table" and L.nomes and nome ~= atual then outros[#outros + 1] = { nome, L.ultimo_dia or "" } end
+    end
+    table.sort(outros, function(a, b) return a[2] > b[2] or (a[2] == b[2] and a[1] < b[1]) end)
+    local n = 0
+    for i = M.LIVROS_ABERTOS, #outros do
+        if M.enxugarNomes(s.livros[outros[i][1]], M.NOMES_PARADO) then n = n + 1 end
+    end
+    return n
 end
 
 --- Lê os sinais de uma página: temas, eventos, clima, personagens, lugares, citações, quem fala,

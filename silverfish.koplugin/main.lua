@@ -14,6 +14,21 @@ local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 
+-- Silverfish loads only its own files, from this folder (traca_carregador.lua says why: a Kobo ran files of two
+-- versions together, 29/11/2026). It has to run before any require of ours. Another, newer Silverfish folder wins:
+-- this one then doesn't start at all.
+local RAIZ = (debug.getinfo(1, "S").source or ""):match("^@(.+)/[^/]+$") or "."
+local okCarregador, Carregador = pcall(function() return dofile(RAIZ .. "/traca_carregador.lua")(RAIZ) end)
+if not okCarregador then
+    logger.warn("Traça: carregador:", Carregador)
+    -- no loader means the folder is incomplete (it is in every release since 2.0.2): run, and say so
+    Carregador = { outras = {}, faltando = { "traca_carregador.lua" } }
+end
+if Carregador.desligar then
+    logger.info("Traça: outra pasta da Traça é mais nova; esta não inicia:", RAIZ)
+    return { disabled = true }
+end
+
 local Desenho = require("traca_desenho")
 local Guarda = require("traca_guarda")
 local T = require("traca_lingua").t
@@ -40,7 +55,10 @@ Guarda.padrao:configurar(
 
 local LETRAS_POR_SEGUNDO = 60    -- teto de velocidade de leitura
 local LETRAS_ESTIMADAS = 1200    -- quando não dá para extrair o texto da página
-local PAGINAS_ENTRE_IMAGENS = 10 -- de quantas em quantas páginas redesenha a tela de descanso
+local PAGINAS_ENTRE_IMAGENS = 20 -- de quantas em quantas páginas salva e redesenha a tela de descanso
+-- Salvar grava o estado inteiro: de décimos de segundo a segundos num e-reader com um estado grande. Por isso
+-- acontece alguns segundos depois de a página aparecer, não no meio da virada (GitHub issue #8, 28/11/2026).
+local ESPERA_SALVAR = 3
 
 local Traca = WidgetContainer:extend{
     name = "traca",
@@ -80,6 +98,7 @@ function Traca:init()
     self:onDispatcherRegisterActions()
     self:aplicarGesto()
     UIManager:nextTick(function() self:aoIniciar() end)
+    UIManager:nextTick(function() self:avisarArquivos() end)
     -- cartão na tela inicial e botão no Simple UI, se ele estiver instalado
     local ok, Integracao = pcall(require, "traca_simpleui")
     if ok then
@@ -87,6 +106,36 @@ function Traca:init()
     else
         logger.warn("Traça: integração com o Simple UI indisponível:", Integracao)
     end
+end
+
+-- What traca_carregador.lua found, told once per session: another Silverfish folder (it doesn't run), files that
+-- don't match the release (an update that didn't finish), or files changed while KOReader is open.
+local avisou = {}
+local function avisar(chave, texto)
+    if avisou[chave] then return end
+    avisou[chave] = true
+    UIManager:show(InfoMessage:new{ text = texto })
+end
+
+function Traca:avisarArquivos()
+    if #Carregador.faltando > 0 then
+        logger.warn("Traça: arquivos que não batem com a versão:", table.concat(Carregador.faltando, ", "))
+        avisar("faltando", T"A atualização da Traça não terminou: alguns arquivos dela estão faltando ou são de outra versão. Instale a Traça de novo. Sua criatura está segura.")
+    end
+    for _, o in ipairs(Carregador.outras) do
+        logger.warn("Traça: outra pasta da Traça, desligada:", o.pasta, o.versao)
+        avisar("outra:" .. o.pasta, string.format(T"Encontrei outra pasta da Traça: %s (versão %s). Só esta (versão %s) vai rodar. Pode apagar a outra; sua criatura não fica nela.",
+            o.pasta, o.versao, Carregador.versao))
+    end
+end
+
+-- a file of ours changed after KOReader started (an update with KOReader open): what is loaded stays, and the
+-- reader is asked to restart instead of running two versions at once
+Carregador.ao_mudar = function(rel)
+    logger.warn("Traça: arquivo mudou depois de o KOReader abrir:", rel)
+    UIManager:nextTick(function()
+        avisar("mudou", T"A Traça foi atualizada com o KOReader aberto. Reinicie o KOReader para terminar.")
+    end)
 end
 
 function Traca:onDispatcherRegisterActions()
@@ -125,6 +174,8 @@ function Traca:mostrarTela(tela)
 end
 
 function Traca:onCloseWidget()
+    -- a save still waiting: closing the book has just saved (onCloseDocument), so it is not needed
+    if self._salvar then UIManager:unschedule(self._salvar); self._salvar = nil end
     fecharTelas(self)
 end
 
@@ -400,8 +451,22 @@ function Traca:alimentar(letras, palavra, onde, texto, contar)
         UIManager:show(InfoMessage:new{ text = aviso, timeout = 4 })
         self:salvar(true)
     elseif self.paginas_sem_imagem >= PAGINAS_ENTRE_IMAGENS then
-        self:salvar(true)
+        -- the count starts over here: before 2.0.2 only a redrawn sleep screen reset it, so with Silverfish's sleep
+        -- screen off every page after the tenth saved the whole state (GitHub issue #8)
+        self.paginas_sem_imagem = 0
+        self:salvarDepois()
     end
+end
+
+--- Salva ESPERA_SALVAR segundos depois de a página aparecer. Outra página virada antes disso empurra a gravação;
+-- dormir, fechar o livro e o KOReader salvando as configurações salvam na hora (e cancelam esta).
+function Traca:salvarDepois()
+    if self._salvar then UIManager:unschedule(self._salvar) end
+    self._salvar = function()
+        self._salvar = nil
+        Guarda.padrao:chamar("salvarDepois", self.salvar, self, true)
+    end
+    UIManager:scheduleIn(ESPERA_SALVAR, self._salvar)
 end
 
 --- Fim do ciclo: a anciã põe um ovo e morre; fica o memorial na linhagem.
@@ -476,6 +541,9 @@ end
 -- Persistência -------------------------------------------------------------
 
 function Traca:salvar(com_imagem)
+    if self._salvar then UIManager:unschedule(self._salvar); self._salvar = nil end  -- saving now covers it
+    -- books away from the ones being read keep fewer name clues, so the save stops growing with them (#8)
+    pcall(Memoria.enxugarParados, self.estado, self.estado.ultimo_livro)
     self.db:saveSetting("estado", self.estado)
     if next(self.ninhada.sleeping) then self.db:saveSetting("ninhada", self.ninhada) else self.db:delSetting("ninhada") end
     self.db:flush()
@@ -574,6 +642,6 @@ end
 
 -- Todo ponto em que o KOReader chama a Traça passa pelo guarda.
 Guarda.padrao:envolver(Traca, { "onPageUpdate", "onCloseDocument", "onSuspend", "onResume", "onFlushSettings",
-    "onMostrarTraca", "aoIniciar", "mostrarBoasVindas", "onReaderReady", "aoDormir", "onCloseWidget" })
+    "onMostrarTraca", "aoIniciar", "mostrarBoasVindas", "onReaderReady", "aoDormir", "onCloseWidget", "avisarArquivos" })
 
 return Traca

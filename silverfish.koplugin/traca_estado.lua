@@ -770,7 +770,10 @@ local function sortearFalaPropria(B, s, agora, sorteio, dormir, tela)
         local okM, Memoria = pcall(require, "traca_memoria")
         local dd = dadosDaFala(s, sorteio, okM and Memoria)
         -- the blend's pair lines (BRAIN-EXPANSION §44), when it has an obsession and a company: before the influences
-        local fp, cp = Influencias.falaPar(s, dd, sorteio, situ, dita)
+        -- (only if the influences module has them: a plugin folder mixing two versions, with an older
+        -- traca_influencias.lua, made every screen trip on a Kobo, 29/11/2026)
+        local fp, cp
+        if Influencias.falaPar then fp, cp = Influencias.falaPar(s, dd, sorteio, situ, dita) end
         if fp then return fp, cp end
         local f, chave = Influencias.fala(s, dd, sorteio, situ, dita)
         if f then return f, chave end

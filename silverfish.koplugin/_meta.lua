@@ -11,7 +11,7 @@ local NOMES = {
 local c = NOMES[escolha] and escolha or lingua:match("^pt") and "pt" or lingua:match("^es") and "es" or "en"
 
 return {
-    version = "2.0.1",
+    version = "2.0.2",
     fullname = NOMES[c][1],
     description = NOMES[c][2],
 }

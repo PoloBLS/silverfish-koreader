@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.2 (2026-11-29)
+
+- Fixed: **slow page turns** (#8). Silverfish was saving its whole memory during the page turn, and with the sleep
+  screen off it did it on almost every page. It now saves in the pause after the page appears. Thanks to tmvu1.
+- Books you stopped reading take less room: they keep their main characters and drop the rest of the clues, and
+  pick up from there if you go back to them.
+- Fixed: after an update, Silverfish could run old and new files together and trip on every screen (thanks to the
+  Kobo reader who sent the log). Now it only loads its own files, tells you when KOReader needs a restart or a
+  reinstall, and ignores older copies of itself.
+
 ## 2.0.1 (2026-11-28)
 
 - New: **Spanish.** The silverfish is now also *la Polilla*, and the Ash Cat *el Gato de Ceniza*: everything they
@@ -83,7 +93,7 @@ Home screen:
 - New: with Bookshelf 6.1 or newer, the welcome screen's **Home screen card** option also puts the creature on
   Bookshelf's home shelf, so there are no manual steps.
 - Bookshelf card, by [AndyHazz](https://github.com/AndyHazz)
-  ([pull request](https://github.com/theusmaoliveiras/silverfish-koreader/pull/2)): ready for Bookshelf 6.1.
+  ([pull request](https://github.com/theusmaoliveiras/silverfish.koplugin/pull/2)): ready for Bookshelf 6.1.
   The card is drawn once at its own size, refreshes only when the creature or its thought changes (no needless
   e-ink flashes), and sits centred among the covers on a cover shelf. Older Bookshelf versions still work.
 
